@@ -1,0 +1,3947 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2026~27跨年釜山行</title>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: '#0F4C81',
+            oceanDark: '#0B3A63',
+            skyBusan: '#38BDF8',
+            ice: '#EBF5FC',
+            cream: '#FAF8F5',
+            paper: '#FFFDF9',
+            coral: '#E07A5F',
+            coralDark: '#C8644A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 溫暖手帳插畫風底色 */
+    html, body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 手機優先觸控目標：最小 48px，輸入框 16px 防止 iOS 自動縮放 */
+    .touch-target {
+      min-height: 48px;
+    }
+    input[type="text"],
+    input[type="url"],
+    input[type="time"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      font-size: 16px !important;
+      min-height: 48px;
+    }
+
+    /* 隱藏橫向滾動條 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 時間軸垂直漸層軌道：晨曦橘 -> 晴空藍 -> 夕陽珊瑚 -> 夜幕靛 */
+    .timeline-track-gradient {
+      background: linear-gradient(
+        180deg,
+        #FDBA74 0%,
+        #38BDF8 35%,
+        #F08A6C 70%,
+        #6366F1 100%
+      );
+    }
+
+    /* 登機證撕裂缺口效果 */
+    .boarding-divider {
+      position: relative;
+      border-top: 2px dashed #CBD5E1;
+    }
+    .boarding-divider::before,
+    .boarding-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #FAF8F5;
+      border: 1px solid #E2E8F0;
+    }
+    .boarding-divider::before {
+      left: -26px;
+    }
+    .boarding-divider::after {
+      right: -26px;
+    }
+
+    /* 手繪 SVG 地圖互動與頭像動畫 */
+    .map-stop-node {
+      cursor: pointer;
+    }
+    .map-stop-node:hover .stop-hover-scale {
+      transform: scale(1.08);
+    }
+    .stop-hover-scale {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #me-avatar-group {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    @keyframes avatarPulse {
+      0% { transform: scale(0.92); opacity: 0.45; }
+      70% { transform: scale(1.48); opacity: 0; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+    .avatar-pulse {
+      animation: avatarPulse 1.9s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .selected-ring-spin {
+      animation: spinSlow 14s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 手機友善大型時間滑桿 */
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #FDBA74 0%, #38BDF8 40%, #E07A5F 75%, #6366F1 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 4px solid #E07A5F;
+      box-shadow: 0 3px 10px rgba(15, 76, 129, 0.28);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+      cursor: grabbing;
+    }
+    input[type="range"].time-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 4px solid #E07A5F;
+      box-shadow: 0 3px 10px rgba(15, 76, 129, 0.28);
+      cursor: grab;
+    }
+
+    /* 安全底部間距（適配 iPhone 底部橫條） */
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 sm:pb-16">
+
+  <!-- ================= 頂部導覽與動態儀表板 ================= -->
+  <header class="bg-gradient-to-br from-ocean via-ocean to-oceanDark text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 pt-5 pb-6">
+      <!-- 標題列與快捷操作 -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">2026~27跨年釜山行</h1>
+          <p class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mt-2 text-ice">
+            <span>❄️ 2026/12/29 – 2027/01/03 · 6天5夜</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://docs.google.com/spreadsheets/d/1eO1U_WYZAA15SzcLh-P3CIg_BNPclMfTZii7RksQj7A/edit?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-semibold text-white border border-white/25"
+          >
+            <span>📊</span>
+            <span>開啟試算表</span>
+          </a>
+          <button
+            type="button"
+            onclick="openResetConfirmModal()"
+            class="touch-target inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-white/10 hover:bg-red-500/80 active:scale-95 transition text-xs sm:text-sm font-medium text-white border border-white/20"
+          >
+            <span>↺</span>
+            <span>還原預設</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 動態連動儀表板：出發倒數 (KST) & 行程/待辦進度 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
+        <!-- 出發倒數 -->
+        <div class="bg-white/12 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ice">✈️ 出發倒數 (KST)</span>
+            <span id="countdown-target-label" class="text-[11px] text-ice/95 bg-white/10 px-2 py-0.5 rounded-lg truncate">
+              目標：2026-12-29 14:25 KST
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-white/15 rounded-xl py-2">
+              <div id="cd-days" class="text-xl sm:text-2xl font-bold">--</div>
+              <div class="text-[11px] text-ice/80">天</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2">
+              <div id="cd-hours" class="text-xl sm:text-2xl font-bold">--</div>
+              <div class="text-[11px] text-ice/80">時</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2">
+              <div id="cd-mins" class="text-xl sm:text-2xl font-bold">--</div>
+              <div class="text-[11px] text-ice/80">分</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2">
+              <div id="cd-secs" class="text-xl sm:text-2xl font-bold">--</div>
+              <div class="text-[11px] text-ice/80">秒</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 行程與待辦進度 -->
+        <div class="bg-white/12 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ice">📈 旅程進度</span>
+            <span id="progress-percent" class="text-sm font-bold text-white">0%</span>
+          </div>
+          <div class="w-full bg-white/20 rounded-full h-2.5 overflow-hidden mb-3">
+            <div id="progress-bar" class="bg-coral h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-white/10 rounded-xl py-1.5 px-1">
+              <div class="text-ice/80 text-[11px]">行程完成</div>
+              <div class="font-bold text-white mt-0.5"><span id="progress-completed">0</span>/<span id="progress-total">0</span></div>
+            </div>
+            <div class="bg-white/10 rounded-xl py-1.5 px-1">
+              <div class="text-ice/80 text-[11px]">手繪站點</div>
+              <div class="font-bold text-white mt-0.5"><span id="progress-map-total">0</span> 站</div>
+            </div>
+            <div class="bg-white/10 rounded-xl py-1.5 px-1 cursor-pointer hover:bg-white/20 transition" onclick="switchMainPage('todos')">
+              <div class="text-ice/80 text-[11px]">待辦進度</div>
+              <div class="font-bold text-white mt-0.5"><span id="dash-todo-done">0</span>/<span id="dash-todo-total">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頂部主頁面切換分頁 -->
+      <div class="mt-4 bg-oceanDark/60 p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 border border-white/10">
+        <button
+          type="button"
+          id="top-nav-itinerary"
+          onclick="switchMainPage('itinerary')"
+          class="touch-target rounded-xl font-bold text-xs sm:text-base transition flex items-center justify-center gap-1.5 bg-white text-ocean shadow-sm px-2"
+        >
+          <span>📅</span>
+          <span>行程規劃</span>
+        </button>
+        <button
+          type="button"
+          id="top-nav-foods"
+          onclick="switchMainPage('foods')"
+          class="touch-target rounded-xl font-bold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-ice hover:bg-white/10 px-2"
+        >
+          <span>🍜</span>
+          <span>美食清單</span>
+          <span id="top-food-badge" class="text-[11px] font-bold bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button
+          type="button"
+          id="top-nav-todos"
+          onclick="switchMainPage('todos')"
+          class="touch-target rounded-xl font-bold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-ice hover:bg-white/10 px-2"
+        >
+          <span>✅</span>
+          <span>待辦事項</span>
+          <span id="top-todo-badge" class="hidden text-[11px] font-bold bg-coral text-white px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 主內容區 ================= -->
+  <main class="max-w-4xl mx-auto px-4 mt-4 space-y-5">
+
+    <!-- ⚠️ 全站醒目警語橫幅（行程規劃與待辦事項頁皆可見） -->
+    <div role="note" class="rounded-2xl bg-amber-50 border border-amber-300/80 px-4 py-3 shadow-2xs flex items-start gap-2.5 text-amber-950">
+      <span class="text-lg leading-none mt-0.5 shrink-0">⚠️</span>
+      <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm font-semibold leading-relaxed">
+        <li>網頁資訊不與別支手機同步，以試算表為主</li>
+        <li>待辦清單為預設，可自行修改成自己的，不會和別支手機同步</li>
+      </ul>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 頁面 A：🗓️ 行程規劃 (航班卡片 + 6天時間軸 + 手繪 SVG 地圖)   -->
+    <!-- ========================================================== -->
+    <div id="page-itinerary" class="space-y-5">
+
+      <!-- ✈️ 航班資訊卡片區 (登機證風格，可折疊與編輯) -->
+      <section class="bg-paper rounded-2xl shadow-sm border border-amber-900/10 overflow-hidden">
+        <button
+          type="button"
+          onclick="toggleFlightsSection()"
+          class="w-full touch-target px-4 py-3.5 flex items-center justify-between text-left hover:bg-cream/80 transition"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-ice text-ocean flex items-center justify-center text-lg">✈️</span>
+            <div>
+              <h2 class="font-bold text-slate-800 text-base">航班資訊（去程 / 回程）</h2>
+              <p class="text-xs text-slate-500">長榮航空 BR164 / BR163・可點擊編輯航廈、訂位代號與座位</p>
+            </div>
+          </div>
+          <span id="flights-chevron" class="text-slate-400 text-sm font-bold transition-transform duration-200 rotate-180">▼</span>
+        </button>
+
+        <div id="flights-content" class="border-t border-amber-900/10 p-4 bg-cream">
+          <div id="flights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 由 JS 動態渲染登機證卡片 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 日期切換列 (橫向滑動) -->
+      <nav aria-label="行程天數切換" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="day-tabs">
+        <!-- 由 JS 動態渲染 Day 1 ~ Day 6 -->
+      </nav>
+
+      <!-- 當日資訊摘要卡 -->
+      <section class="bg-paper rounded-2xl p-4 shadow-sm border border-amber-900/10 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="current-day-badge" class="bg-ice text-ocean text-xs font-bold px-2.5 py-1 rounded-lg">Day 1</span>
+              <h2 id="current-day-title" class="text-lg font-bold text-slate-800">12/29 (二) 抵達釜山</h2>
+              <span id="current-day-special-badge" class="hidden inline-flex items-center gap-1 bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                👨‍👩‍👧‍👦 大人小孩分頭行動日
+              </span>
+            </div>
+            <p id="current-day-hotel" class="text-sm text-slate-500 mt-1">🏨 住宿：海雲台釜山天堂酒店</p>
+          </div>
+          <div class="text-xs text-slate-400">
+            💡 新增或修改時間後會自動依時間排序
+          </div>
+        </div>
+        <div id="current-day-special-banner" class="hidden rounded-xl bg-amber-50/90 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900 font-medium flex items-start gap-2">
+          <span class="shrink-0">👨‍👩‍👧‍👦</span>
+          <span id="current-day-special-text"></span>
+        </div>
+      </section>
+
+      <!-- 分段切換：時間軸行程 vs 手繪地圖 -->
+      <div class="bg-amber-900/10 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          id="tab-btn-timeline"
+          onclick="switchViewTab('timeline')"
+          class="touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-white text-ocean shadow-sm"
+        >
+          <span>🕒</span>
+          <span>時間軸行程</span>
+          <span id="badge-timeline-count" class="text-xs bg-ice text-ocean px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button
+          type="button"
+          id="tab-btn-map"
+          onclick="switchViewTab('map')"
+          class="touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900"
+        >
+          <span>🗺️</span>
+          <span>手繪地圖</span>
+          <span id="badge-map-count" class="text-xs bg-white/70 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- 視圖 1：時間推進感時間軸行程 -->
+      <section id="view-timeline" class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-800">當日時間推進軸</h3>
+            <p class="text-xs text-slate-500">依早・午・晚時段自動配色，右上角可輕點標記完成</p>
+          </div>
+          <button
+            type="button"
+            onclick="openTimelineModal()"
+            class="touch-target px-4 py-2 rounded-2xl bg-ocean hover:bg-oceanDark active:scale-95 transition text-white font-semibold text-sm shadow-sm flex items-center gap-1.5 shrink-0"
+          >
+            <span>＋</span>
+            <span>新增行程</span>
+          </button>
+        </div>
+
+        <div id="timeline-list">
+          <!-- 由 JS 動態渲染具時間推進感的垂直軌道與卡片 -->
+        </div>
+      </section>
+
+      <!-- 視圖 2：簡化手繪風 SVG 地圖（獨立編輯 + 時間滑桿 + 頭像移動） -->
+      <section id="view-map" class="hidden space-y-4">
+        <div class="bg-paper rounded-3xl p-3.5 sm:p-4 shadow-sm border border-amber-900/10 space-y-3.5">
+          <!-- 標題與新增按鈕 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">🎨 釜山手繪手帳地圖（獨立編輯）</h3>
+              <p class="text-xs text-slate-500">頭像依釜山當地時間移動（不需 GPS），點擊站點即可看下方行程</p>
+            </div>
+            <button
+              type="button"
+              onclick="openMapStopModal()"
+              class="touch-target px-4 py-2 rounded-2xl bg-coral hover:bg-coralDark active:scale-95 transition text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-1.5 shrink-0"
+            >
+              <span>＋</span>
+              <span>新增地圖站點</span>
+            </button>
+          </div>
+
+          <!-- 即時釜山時間 (KST) 與頭像狀態列 -->
+          <div class="rounded-2xl bg-ice/75 border border-skyBusan/30 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="kst-mode-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ocean text-white text-xs font-bold">
+                  🇰🇷 釜山時間 (KST) <span id="kst-live-clock">--:--</span>
+                </span>
+                <span id="preview-mode-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-coral text-white text-xs font-bold">
+                  🕒 預覽模式 <span id="preview-time-label">--:--</span>
+                </span>
+              </div>
+              <p id="avatar-status-text" class="text-xs sm:text-sm font-semibold text-oceanDark">
+                正在計算預計所在站點...
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-reset-kst"
+              onclick="resetToRealKST()"
+              class="touch-target px-3.5 py-2 rounded-xl bg-white hover:bg-ocean hover:text-white text-ocean border border-ocean/25 font-bold text-xs sm:text-sm transition active:scale-95 shrink-0 flex items-center justify-center gap-1.5"
+            >
+              <span>⏱️</span>
+              <span>回到現在 KST</span>
+            </button>
+          </div>
+
+          <!-- 地圖選點提示條 -->
+          <div id="map-pick-banner" class="hidden p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-sm flex items-center justify-between gap-2">
+            <span>📍 請直接點擊下方手繪地圖任一位置，自動填入 (X, Y) 座標！</span>
+            <button type="button" onclick="cancelMapPickMode()" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-900 font-bold text-xs shrink-0">取消選點</button>
+          </div>
+
+          <!-- 純內嵌手繪風 SVG 地圖容器 -->
+          <div id="svg-map-wrapper" class="relative w-full overflow-hidden rounded-2xl border-2 border-skyBusan/35 bg-[#DDF0FA] shadow-inner select-none">
+            <svg
+              id="busan-handdrawn-svg"
+              viewBox="0 0 800 520"
+              class="w-full h-auto block"
+              onclick="handleSvgMapClick(event)"
+              role="img"
+              aria-label="釜山簡化手繪旅遊地圖"
+            >
+              <defs>
+                <!-- 柔和海洋漸層 -->
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DDF2FC" />
+                  <stop offset="55%" stop-color="#CBE8F8" />
+                  <stop offset="100%" stop-color="#B8DFF5" />
+                </linearGradient>
+                <!-- 陸地暖米白紙感漸層 -->
+                <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF7" />
+                  <stop offset="100%" stop-color="#F6EFE2" />
+                </linearGradient>
+                <!-- 貼紙陰影 -->
+                <filter id="sticker-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F4C81" flood-opacity="0.22" />
+                </filter>
+                <filter id="avatar-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#C8644A" flood-opacity="0.35" />
+                </filter>
+              </defs>
+
+              <!-- 1. 海洋底色與手繪海浪紋 -->
+              <rect x="0" y="0" width="800" height="520" fill="url(#seaGrad)" />
+              <g stroke="#92CBEB" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75">
+                <path d="M 48 455 q 12 -7 24 0 t 24 0 t 24 0" />
+                <path d="M 555 445 q 14 -7 28 0 t 28 0 t 28 0" />
+                <path d="M 655 375 q 12 -6 24 0 t 24 0 t 24 0" />
+                <path d="M 485 485 q 12 -6 24 0 t 24 0" />
+                <path d="M 60 390 q 10 -5 20 0 t 20 0" />
+                <path d="M 715 315 q 10 -6 20 0 t 20 0" />
+              </g>
+
+              <!-- 2. 釜山主陸地手繪輪廓 -->
+              <path
+                d="M -10 -10 L 810 -10 L 810 120
+                   C 780 155, 765 205, 742 248
+                   C 712 292, 668 302, 618 292
+                   C 582 284, 560 272, 534 282
+                   C 508 292, 488 326, 448 338
+                   C 412 348, 378 332, 348 358
+                   C 318 384, 294 396, 260 402
+                   C 238 406, 232 436, 206 446
+                   C 174 456, 146 426, 134 390
+                   C 122 355, 118 318, 92 296
+                   C 56 266, 22 282, -10 265 Z"
+                fill="url(#landGrad)"
+                stroke="#D8CBB8"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- 3. 沙灘暖金弧線（海雲台 & 廣安里） -->
+              <path d="M 565 280 Q 625 304 686 284" fill="none" stroke="#FCD38D" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+              <path d="M 442 332 Q 492 318 532 285" fill="none" stroke="#FCD38D" stroke-width="5.5" stroke-linecap="round" opacity="0.85" />
+
+              <!-- 4. 影島手繪小島輪廓 -->
+              <path
+                d="M 318 418
+                   C 322 396, 362 390, 396 408
+                   C 430 426, 444 452, 424 474
+                   C 400 496, 350 486, 326 462
+                   C 312 448, 314 432, 318 418 Z"
+                fill="url(#landGrad)"
+                stroke="#D8CBB8"
+                stroke-width="3.2"
+              />
+
+              <!-- 5. 柔和山丘插畫 -->
+              <g fill="#D7EAD8" stroke="#B4D4B7" stroke-width="2" stroke-linecap="round">
+                <path d="M 342 246 Q 375 198 412 246 Z" />
+                <path d="M 378 250 Q 406 212 434 250 Z" opacity="0.85" />
+                <path d="M 556 142 Q 596 92 636 142 Z" />
+                <path d="M 602 148 Q 634 108 666 148 Z" opacity="0.8" />
+                <path d="M 218 122 Q 252 78 286 122 Z" opacity="0.8" />
+                <path d="M 352 448 Q 375 418 398 448 Z" opacity="0.75" />
+              </g>
+
+              <!-- 6. 洛東江柔和支流 -->
+              <path d="M 148 -5 C 142 90, 152 165, 136 250 C 128 290, 118 320, 108 355" fill="none" stroke="#B8DFF5" stroke-width="9" stroke-linecap="round" opacity="0.7" />
+
+              <!-- 7. 廣安大橋手繪剪影 -->
+              <g stroke="#7BA7C7" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9">
+                <path d="M 468 356 Q 535 344 598 336" stroke-width="2.8" />
+                <path d="M 505 352 L 505 316 M 562 343 L 562 310" stroke-width="2.6" />
+                <path d="M 476 355 Q 492 332 505 318 Q 534 345 562 312 Q 578 328 592 337" stroke="#E07A5F" stroke-width="1.8" opacity="0.85" />
+              </g>
+
+              <!-- 8. 區域手寫風地標字 -->
+              <g font-family="'Noto Sans TC', sans-serif" font-weight="700" fill="#7D8FA3" font-size="13" opacity="0.88">
+                <text x="58" y="168">金海機場</text>
+                <text x="242" y="150">西面 / 田浦</text>
+                <text x="122" y="385">甘川 / 松島</text>
+                <text x="258" y="385">南浦洞</text>
+                <text x="358" y="476">影島</text>
+                <text x="355" y="264" font-size="11.5">荒嶺山</text>
+                <text x="444" y="325">廣安里</text>
+                <text x="502" y="374" font-size="11.5" fill="#5D88AA">廣安大橋</text>
+                <text x="478" y="165" font-size="12">Centum City</text>
+                <text x="602" y="314">海雲台</text>
+                <text x="688" y="182" font-size="12">青沙浦 / 機張</text>
+              </g>
+
+              <!-- 9. 可愛手繪指北針 (左上角) -->
+              <g transform="translate(46, 46)" opacity="0.9">
+                <circle cx="0" cy="0" r="22" fill="#FFFDF9" stroke="#C7B9A5" stroke-width="2" />
+                <polygon points="0,-15 4.5,0 0,-3 -4.5,0" fill="#E07A5F" />
+                <polygon points="0,15 4.5,0 0,3 -4.5,0" fill="#94A3B8" />
+                <text x="0" y="-25" text-anchor="middle" font-size="11" font-weight="800" fill="#0F4C81">N</text>
+              </g>
+
+              <!-- 10. 動態路線圖層（實線：已走過 / 虛線：尚未前往） -->
+              <g id="svg-routes-layer"></g>
+
+              <!-- 11. 動態 Q 版站點貼紙圖層 -->
+              <g id="svg-stops-layer"></g>
+
+              <!-- 12. 動態「我」小頭像圖層（依行程時間移動，無需 GPS） -->
+              <g id="me-avatar-group" style="display: none;">
+                <circle cx="0" cy="0" r="19" fill="#E07A5F" class="avatar-pulse" />
+                <circle cx="0" cy="0" r="17" fill="#FFFDF9" stroke="#E07A5F" stroke-width="3" filter="url(#avatar-shadow)" />
+                <!-- 可愛冬日毛帽小頭像 -->
+                <circle cx="0" cy="2" r="9.5" fill="#FFE2C6" />
+                <path d="M -9.5 0 C -9.5 -9, 9.5 -9, 9.5 0 Z" fill="#0F4C81" />
+                <rect x="-10.5" y="-1.5" width="21" height="3.5" rx="1.7" fill="#38BDF8" />
+                <circle cx="0" cy="-9.5" r="2.8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.2" />
+                <circle cx="-3.3" cy="3.5" r="1.3" fill="#1E293B" />
+                <circle cx="3.3" cy="3.5" r="1.3" fill="#1E293B" />
+                <circle cx="-5.5" cy="5.5" r="1.6" fill="#FDA4AF" opacity="0.75" />
+                <circle cx="5.5" cy="5.5" r="1.6" fill="#FDA4AF" opacity="0.75" />
+                <path d="M -2.2 6.5 Q 0 8.5 2.2 6.5" fill="none" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" />
+                <!-- 「我」標籤膠囊 -->
+                <rect x="-14" y="-33" width="28" height="16" rx="8" fill="#E07A5F" stroke="#FFFFFF" stroke-width="1.8" />
+                <text x="0" y="-22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">我</text>
+              </g>
+
+              <!-- 13. 右下角圖例卡（實線 vs 虛線） -->
+              <g transform="translate(612, 444)">
+                <rect x="0" y="0" width="174" height="62" rx="14" fill="#FFFDF9" fill-opacity="0.93" stroke="#CBD5E1" stroke-width="1.5" />
+                <line x1="14" y1="22" x2="50" y2="22" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round" />
+                <text x="58" y="26" font-size="12" font-weight="700" fill="#334155">預計已走過</text>
+                <line x1="14" y1="44" x2="50" y2="44" stroke="#7C98B3" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" />
+                <text x="58" y="48" font-size="12" font-weight="700" fill="#64748B">尚未前往</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 出發前預覽時間滑桿 (06:00 ~ 23:59) -->
+          <div class="rounded-2xl bg-cream border border-amber-900/10 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="map-time-slider" class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                <span>🎚️</span>
+                <span>拖動時間滑桿・預覽頭像位置</span>
+              </label>
+              <span id="slider-time-readout" class="px-2.5 py-0.5 rounded-lg bg-ocean text-white font-extrabold text-sm tracking-wide">
+                12:00
+              </span>
+            </div>
+            <div class="py-2">
+              <input
+                type="range"
+                id="map-time-slider"
+                class="time-slider"
+                min="360"
+                max="1440"
+                step="5"
+                value="720"
+                oninput="handleTimeSliderInput(this.value)"
+              />
+            </div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-400 px-0.5">
+              <span>06:00</span>
+              <span>10:00</span>
+              <span>14:00</span>
+              <span>18:00</span>
+              <span>23:59</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 📍 點擊地圖站點後，於正下方顯示該站行程卡 -->
+        <div id="selected-stop-card-container">
+          <!-- 由 JS 動態渲染選中站點行程卡 -->
+        </div>
+
+        <!-- 當日所有地圖站點一覽（可快速點選與獨立管理） -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-sm font-bold text-slate-600">當日全部地圖站點（依時間排序）</h4>
+            <span class="text-xs text-slate-400">點選可於上方地圖高亮顯示</span>
+          </div>
+          <div id="map-stops-list" class="space-y-2.5">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 頁面 B：🍜 美食清單 (分區域卡片 + 公休提醒 + 連結按鈕)       -->
+    <!-- ========================================================== -->
+    <div id="page-foods" class="hidden space-y-5">
+
+      <!-- 美食清單頂部摘要與操作列 -->
+      <section class="bg-paper rounded-2xl p-5 shadow-sm border border-amber-900/10 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🍜</span>
+              <span>釜山分區域美食清單</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">獨立儲存在瀏覽器中，支援自訂區域、公休提醒與多筆食記／地圖連結</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="openResetFoodsConfirmModal()"
+              class="touch-target px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-slate-600 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1"
+            >
+              <span>↺</span>
+              <span>還原預設美食</span>
+            </button>
+            <button
+              type="button"
+              onclick="openFoodModal()"
+              class="touch-target px-5 py-2.5 rounded-2xl bg-coral hover:bg-coralDark active:scale-95 transition text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-1.5"
+            >
+              <span>＋</span>
+              <span>新增美食</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs sm:text-sm pt-1 border-t border-amber-900/10">
+          <span class="text-slate-600 font-medium">
+            共收錄 <strong id="food-total-count" class="text-ocean">0</strong> 間店家・已踩點 <strong id="food-visited-count" class="text-emerald-600">0</strong> 間
+          </span>
+          <span class="text-slate-400">點右上圓圈可標記已踩點</span>
+        </div>
+      </section>
+
+      <!-- 區域篩選膠囊列 -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="food-area-filter-bar">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+      <!-- 分區域美食清單容器 -->
+      <section id="food-list-container" class="space-y-6">
+        <!-- 由 JS 動態渲染 -->
+      </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 頁面 C：✅ 待辦事項頁面 (行前預訂 + 行李打包 + 其他待辦)     -->
+    <!-- ========================================================== -->
+    <div id="page-todos" class="hidden space-y-5">
+
+      <!-- 待辦進度卡片 -->
+      <section class="bg-paper rounded-2xl p-5 shadow-sm border border-amber-900/10 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>✅</span>
+              <span>行前預訂與待辦事項</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">獨立儲存在瀏覽器中，執行「還原預設行程」不會影響此頁面資料</p>
+          </div>
+          <button
+            type="button"
+            onclick="openTodoModal()"
+            class="touch-target px-5 py-2.5 rounded-2xl bg-ocean hover:bg-oceanDark active:scale-95 transition text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-1.5 shrink-0"
+          >
+            <span>＋</span>
+            <span>新增待辦</span>
+          </button>
+        </div>
+
+        <div class="pt-1">
+          <div class="flex items-center justify-between text-sm mb-1.5">
+            <span class="font-semibold text-slate-600">
+              已完成 <strong id="todo-done-count" class="text-ocean">0</strong> / <strong id="todo-total-count" class="text-slate-800">0</strong> 項
+            </span>
+            <span id="todo-percent" class="font-bold text-ocean">0%</span>
+          </div>
+          <div class="w-full bg-amber-900/10 rounded-full h-3 overflow-hidden">
+            <div id="todo-progress-bar" class="bg-gradient-to-r from-ocean to-skyBusan h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分類篩選膠囊列 -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="todo-filter-bar">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+      <!-- 待辦清單容器 -->
+      <section id="todo-list" class="space-y-3">
+        <!-- 由 JS 動態渲染 -->
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ================= 手機底部固定導覽列 ================= -->
+  <nav aria-label="手機主頁導覽" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-paper/95 backdrop-blur-md border-t border-amber-900/10 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] safe-bottom">
+    <div class="grid grid-cols-3 h-16">
+      <button
+        type="button"
+        id="bottom-nav-itinerary"
+        onclick="switchMainPage('itinerary')"
+        class="flex flex-col items-center justify-center gap-0.5 text-ocean font-bold transition"
+      >
+        <span class="text-xl leading-none">📅</span>
+        <span class="text-xs">行程規劃</span>
+      </button>
+      <button
+        type="button"
+        id="bottom-nav-foods"
+        onclick="switchMainPage('foods')"
+        class="relative flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition"
+      >
+        <div class="relative">
+          <span class="text-xl leading-none">🍜</span>
+          <span id="bottom-food-badge" class="absolute -top-1.5 -right-3.5 min-w-[20px] h-5 px-1 rounded-full bg-amber-400 text-slate-900 text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span class="text-xs">美食清單</span>
+      </button>
+      <button
+        type="button"
+        id="bottom-nav-todos"
+        onclick="switchMainPage('todos')"
+        class="relative flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition"
+      >
+        <div class="relative">
+          <span class="text-xl leading-none">✅</span>
+          <span id="bottom-todo-badge" class="hidden absolute -top-1.5 -right-3 min-w-[20px] h-5 px-1 rounded-full bg-coral text-white text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span class="text-xs">待辦事項</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= Modal 1：新增/編輯 時間軸行程（無停留時間，交通選填無預設） ================= -->
+  <div id="timeline-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeTimelineModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 id="timeline-modal-title" class="text-lg font-bold text-slate-800">新增行程</h3>
+          <button type="button" onclick="closeTimelineModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-lg">✕</button>
+        </div>
+
+        <form id="timeline-form" onsubmit="saveTimelineItem(event)" class="p-5 space-y-4 overflow-y-auto">
+          <input type="hidden" id="tl-id" />
+
+          <div>
+            <label for="tl-time" class="block text-sm font-semibold text-slate-700 mb-1.5">時間 <span class="text-red-500">*</span></label>
+            <input type="time" id="tl-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="tl-title" class="block text-sm font-semibold text-slate-700 mb-1.5">景點 / 行程名稱 <span class="text-red-500">*</span></label>
+            <input type="text" id="tl-title" required placeholder="例如：海雲台膠囊列車" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div class="space-y-2">
+            <label for="tl-transport-select" class="block text-sm font-semibold text-slate-700">交通方式（選填）</label>
+            <select id="tl-transport-select" onchange="handleTransportSelectChange('tl')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none">
+              <option value="">-- 不填寫 --</option>
+              <option value="步行">步行</option>
+              <option value="計程車">計程車</option>
+              <option value="地鐵">地鐵</option>
+              <option value="地鐵/計程車">地鐵/計程車</option>
+              <option value="公車">公車</option>
+              <option value="機場巴士/計程車">機場巴士/計程車</option>
+              <option value="膠囊列車">膠囊列車</option>
+              <option value="飛機">飛機</option>
+              <option value="__custom__">✏️ 自訂交通方式...</option>
+            </select>
+            <input
+              type="text"
+              id="tl-transport-custom"
+              placeholder="請輸入自訂交通方式（例如：輕軌轉地鐵）"
+              class="hidden w-full px-3.5 py-2.5 rounded-xl border border-ocean/40 bg-ice/30 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="tl-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">備註</label>
+            <textarea id="tl-notes" rows="2" placeholder="輸入預約資訊、必吃餐點或注意事項..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"></textarea>
+          </div>
+
+          <!-- 相關貼文 / 參考連結（多筆管理） -->
+          <div class="bg-cream rounded-2xl p-3.5 border border-amber-900/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-slate-800">🔗 相關貼文 / 參考連結</div>
+                <div class="text-xs text-slate-500">可新增多筆攻略、IG/Threads 貼文連結</div>
+              </div>
+              <button
+                type="button"
+                onclick="addLinkRow()"
+                class="min-h-[42px] px-3.5 py-1.5 rounded-xl bg-ice hover:bg-ocean/15 text-ocean font-bold text-xs flex items-center gap-1 transition"
+              >
+                <span>＋</span>
+                <span>新增連結</span>
+              </button>
+            </div>
+            <div id="tl-links-container" class="space-y-2.5"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="closeTimelineModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+            <button type="submit" class="touch-target rounded-xl bg-ocean hover:bg-oceanDark text-white font-semibold text-base shadow-sm">儲存行程</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 2：新增/編輯 手繪地圖站點（SVG X/Y 座標，無停留時間） ================= -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeMapStopModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 id="map-modal-title" class="text-lg font-bold text-slate-800">新增手繪地圖站點</h3>
+          <button type="button" onclick="closeMapStopModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-lg">✕</button>
+        </div>
+
+        <form id="map-form" onsubmit="saveMapStop(event)" class="p-5 space-y-4 overflow-y-auto">
+          <input type="hidden" id="ms-id" />
+          <input type="hidden" id="ms-icon" value="beach" />
+
+          <!-- Q 版插畫圖示選擇器 -->
+          <div class="bg-cream p-3.5 rounded-2xl border border-amber-900/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-slate-800">🎨 選擇 Q 版插畫貼紙</label>
+              <span id="ms-icon-selected-label" class="text-xs font-semibold text-ocean bg-ice px-2.5 py-0.5 rounded-full">海灘大橋</span>
+            </div>
+            <div id="ms-icon-picker" class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+              <!-- 由 JS 動態渲染 13 款 Q 版 SVG 選擇按鈕 -->
+            </div>
+          </div>
+
+          <!-- 快速選擇區域座標 + 直接點擊手繪地圖 -->
+          <div class="bg-ice/70 p-3.5 rounded-2xl border border-ocean/15 space-y-2.5">
+            <label for="ms-preset" class="block text-xs font-bold text-ocean">📍 快速選擇釜山常見區域座標</label>
+            <select id="ms-preset" onchange="applyPresetXY(this.value)" class="w-full px-3 py-2 rounded-xl border border-ocean/25 bg-white text-slate-700 outline-none">
+              <option value="">-- 選擇區域自動填入位置與插畫 --</option>
+              <option value="95,215,金海國際機場 (PUS),plane">金海國際機場 (PUS)</option>
+              <option value="325,212,西面&amp;田浦洞,cafe">西面&amp;田浦洞（咖啡街 / 商圈）</option>
+              <option value="265,178,山莊1988 西面本店,bbq">西面（山莊1988 西面本店）</option>
+              <option value="210,275,希望單軌列車,capsule">希望單軌列車</option>
+              <option value="155,335,甘川文化村 & 手翻書,village">甘川文化村 & 手翻書</option>
+              <option value="225,425,松島纜車,cablecar">松島纜車</option>
+              <option value="275,355,OY 南浦 town,shop">南浦洞 / OY 南浦 town</option>
+              <option value="340,430,影島海女村,soup">影島海女村</option>
+              <option value="415,445,Cafe AGE & 空中滑索,cafe">Cafe AGE & 空中滑索</option>
+              <option value="385,215,荒嶺山觀景台,tower">荒嶺山觀景台</option>
+              <option value="475,295,廣安里海水浴場 / Airbnb,beach">廣安里海水浴場 / Airbnb</option>
+              <option value="525,185,新世界百貨 / Spa Land,spa">新世界百貨 / Spa Land</option>
+              <option value="615,255,海雲台（天堂酒店 / 市場）,hotel">海雲台（天堂酒店 / 市場）</option>
+              <option value="655,255,膠囊列車 / Busan X the Sky,capsule">膠囊列車 / Busan X the Sky</option>
+              <option value="725,215,青沙浦天空步道 / Liberta,cafe">青沙浦天空步道 / Liberta</option>
+              <option value="655,130,Skyline Luge,luge">Skyline Luge 斜坡滑車</option>
+              <option value="725,80,機張市場,soup">機張市場</option>
+            </select>
+            <button
+              type="button"
+              onclick="startMapPickMode()"
+              class="w-full touch-target rounded-xl bg-white border border-ocean/30 text-ocean font-semibold text-sm hover:bg-ocean hover:text-white transition flex items-center justify-center gap-1.5"
+            >
+              <span>🎯</span>
+              <span>直接點擊上方手繪地圖設定位置 (X, Y)</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="ms-time" class="block text-sm font-semibold text-slate-700 mb-1.5">時間 <span class="text-red-500">*</span></label>
+            <input type="time" id="ms-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="ms-name" class="block text-sm font-semibold text-slate-700 mb-1.5">站點名稱 <span class="text-red-500">*</span></label>
+            <input type="text" id="ms-name" required placeholder="例如：廣安里海水浴場" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ms-x" class="block text-sm font-semibold text-slate-700 mb-1.5">地圖位置 X (0~800) <span class="text-red-500">*</span></label>
+              <input type="number" min="25" max="775" step="1" id="ms-x" required placeholder="480" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+            </div>
+            <div>
+              <label for="ms-y" class="block text-sm font-semibold text-slate-700 mb-1.5">地圖位置 Y (0~520) <span class="text-red-500">*</span></label>
+              <input type="number" min="25" max="495" step="1" id="ms-y" required placeholder="295" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="ms-transport-select" class="block text-sm font-semibold text-slate-700">交通方式（選填）</label>
+            <select id="ms-transport-select" onchange="handleTransportSelectChange('ms')" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none">
+              <option value="">-- 不填寫 --</option>
+              <option value="步行">步行</option>
+              <option value="計程車">計程車</option>
+              <option value="地鐵">地鐵</option>
+              <option value="地鐵/計程車">地鐵/計程車</option>
+              <option value="公車">公車</option>
+              <option value="膠囊列車">膠囊列車</option>
+              <option value="機場巴士/計程車">機場巴士/計程車</option>
+              <option value="__custom__">✏️ 自訂交通方式...</option>
+            </select>
+            <input
+              type="text"
+              id="ms-transport-custom"
+              placeholder="請輸入自訂交通方式"
+              class="hidden w-full px-3.5 py-2.5 rounded-xl border border-ocean/40 bg-ice/30 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="ms-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">備註</label>
+            <textarea id="ms-notes" rows="2" placeholder="站點備註..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="closeMapStopModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+            <button type="submit" class="touch-target rounded-xl bg-coral hover:bg-coralDark text-white font-semibold text-base shadow-sm">儲存站點</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 3：編輯航班資訊 ================= -->
+  <div id="flight-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeFlightModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 id="flight-modal-title" class="text-lg font-bold text-slate-800">✈️ 編輯航班資訊</h3>
+          <button type="button" onclick="closeFlightModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-lg">✕</button>
+        </div>
+
+        <form id="flight-form" onsubmit="saveFlight(event)" class="p-5 space-y-4 overflow-y-auto">
+          <input type="hidden" id="fl-id" />
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fl-airline" class="block text-sm font-semibold text-slate-700 mb-1.5">航空公司</label>
+              <input type="text" id="fl-airline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+            <div>
+              <label for="fl-number" class="block text-sm font-semibold text-slate-700 mb-1.5">航班編號</label>
+              <input type="text" id="fl-number" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="fl-date" class="block text-sm font-semibold text-slate-700 mb-1.5">日期</label>
+            <input type="text" id="fl-date" required placeholder="例如：2026/12/29 (二)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fl-dep-time" class="block text-sm font-semibold text-slate-700 mb-1.5">起飛時間</label>
+              <input type="time" id="fl-dep-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+            <div>
+              <label for="fl-arr-time" class="block text-sm font-semibold text-slate-700 mb-1.5">抵達時間</label>
+              <input type="time" id="fl-arr-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fl-terminal" class="block text-sm font-semibold text-slate-700 mb-1.5">航廈</label>
+              <input type="text" id="fl-terminal" placeholder="例如：第二航廈 T2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+            <div>
+              <label for="fl-pnr" class="block text-sm font-semibold text-slate-700 mb-1.5">訂位代號 (PNR)</label>
+              <input type="text" id="fl-pnr" placeholder="例如：ABC123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none uppercase" />
+            </div>
+          </div>
+
+          <div>
+            <label for="fl-seat" class="block text-sm font-semibold text-slate-700 mb-1.5">座位</label>
+            <input type="text" id="fl-seat" placeholder="例如：24A, 24B" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+          </div>
+
+          <div>
+            <label for="fl-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">備註</label>
+            <textarea id="fl-notes" rows="2" placeholder="託運行李額度、報到提醒等..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="closeFlightModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+            <button type="submit" class="touch-target rounded-xl bg-ocean hover:bg-oceanDark text-white font-semibold text-base shadow-sm">儲存航班</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 4：新增/編輯 待辦事項 ================= -->
+  <div id="todo-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeTodoModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 id="todo-modal-title" class="text-lg font-bold text-slate-800">新增待辦事項</h3>
+          <button type="button" onclick="closeTodoModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-lg">✕</button>
+        </div>
+
+        <form id="todo-form" onsubmit="saveTodoItem(event)" class="p-5 space-y-4 overflow-y-auto">
+          <input type="hidden" id="td-id" />
+
+          <div>
+            <label for="td-title" class="block text-sm font-semibold text-slate-700 mb-1.5">待辦名稱 <span class="text-red-500">*</span></label>
+            <input type="text" id="td-title" required placeholder="例如：買旅平險＋不便險" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="td-category" class="block text-sm font-semibold text-slate-700 mb-1.5">分類</label>
+              <select id="td-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ocean outline-none">
+                <option value="行前預訂">行前預訂</option>
+                <option value="行李打包">行李打包</option>
+                <option value="其他待辦">其他待辦</option>
+              </select>
+            </div>
+            <div>
+              <label for="td-due" class="block text-sm font-semibold text-slate-700 mb-1.5">截止日（選填）</label>
+              <input type="date" id="td-due" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="td-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">備註</label>
+            <textarea id="td-notes" rows="2" placeholder="輸入預約網站、注意事項或清單明細..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="closeTodoModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+            <button type="submit" class="touch-target rounded-xl bg-ocean hover:bg-oceanDark text-white font-semibold text-base shadow-sm">儲存待辦</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 4.5：新增/編輯 美食清單 ================= -->
+  <div id="food-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeFoodModal()"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center p-0 sm:p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <h3 id="food-modal-title" class="text-lg font-bold text-slate-800">🍜 新增美食</h3>
+          <button type="button" onclick="closeFoodModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 text-lg">✕</button>
+        </div>
+
+        <form id="food-form" onsubmit="saveFoodItem(event)" class="p-5 space-y-4 overflow-y-auto">
+          <input type="hidden" id="fd-id" />
+
+          <div class="space-y-2">
+            <label for="fd-area-select" class="block text-sm font-semibold text-slate-700">所屬區域 <span class="text-red-500">*</span></label>
+            <select id="fd-area-select" onchange="handleFoodAreaSelectChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none">
+              <!-- 由 JS 動態填入既有區域 + 自訂選項 -->
+            </select>
+            <input
+              type="text"
+              id="fd-area-custom"
+              placeholder="請輸入新區域名稱（例如：廣安里、西面／田浦）"
+              class="hidden w-full px-3.5 py-2.5 rounded-xl border border-ocean/40 bg-ice/30 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="fd-name" class="block text-sm font-semibold text-slate-700 mb-1.5">店名 <span class="text-red-500">*</span></label>
+            <input type="text" id="fd-name" required placeholder="例如：海雲台大海飯捲" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none" />
+          </div>
+
+          <div>
+            <label for="fd-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">公休 / 營業時間 / 重點備註</label>
+            <textarea id="fd-notes" rows="2" placeholder="例如：週四休息、20:40最後點餐、必點招牌菜..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none"></textarea>
+          </div>
+
+          <!-- 多筆食記／地圖連結按鈕 -->
+          <div class="bg-cream rounded-2xl p-3.5 border border-amber-900/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-slate-800">🔗 食記 / Google 地圖連結</div>
+                <div class="text-xs text-slate-500">可新增多筆攻略文章或地圖連結</div>
+              </div>
+              <button
+                type="button"
+                onclick="addFoodLinkRow()"
+                class="min-h-[42px] px-3.5 py-1.5 rounded-xl bg-ice hover:bg-ocean/15 text-ocean font-bold text-xs flex items-center gap-1 transition"
+              >
+                <span>＋</span>
+                <span>新增連結</span>
+              </button>
+            </div>
+            <div id="fd-links-container" class="space-y-2.5"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="closeFoodModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+            <button type="submit" class="touch-target rounded-xl bg-coral hover:bg-coralDark text-white font-semibold text-base shadow-sm">儲存美食</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal 5：通用二次確認彈窗 ================= -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeConfirmModal()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl shrink-0">⚠️</div>
+          <div>
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-800">確認操作</h3>
+            <p id="confirm-desc" class="text-sm text-slate-600 mt-0.5">確定要執行此操作嗎？</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button type="button" onclick="closeConfirmModal()" class="touch-target rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base">取消</button>
+          <button type="button" id="confirm-ok-btn" class="touch-target rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-base shadow-sm">確定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Toast 提示通知 ================= -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 max-w-[90vw] whitespace-nowrap">
+    <span id="toast-msg">已儲存變更</span>
+  </div>
+
+  <!-- ================= JavaScript 核心邏輯 ================= -->
+  <script>
+    /*************************************************************************
+     * 1. 獨立儲存鍵名 & 13 款 Q 版手繪風內嵌 SVG 插畫庫
+     *************************************************************************/
+    const STORAGE_KEY_ITINERARY = 'busan_winter_2026_itinerary_v1';
+    const STORAGE_KEY_FLIGHTS = 'busan_winter_2026_flights_v1';
+    const STORAGE_KEY_FOODS = 'busan_winter_2026_foods_v1';
+    const STORAGE_KEY_TODOS = 'busan_winter_2026_todos_v1';
+
+    const PRESET_TRANSPORTS = ['步行', '計程車', '地鐵', '地鐵/計程車', '公車', '機場巴士/計程車', '膠囊列車', '飛機'];
+
+    /* 13 款釜山主題 Q 版手繪插畫（inner 片段可同時用於 HTML SVG 與手繪地圖 <g>） */
+    const Q_ICONS = {
+      plane: {
+        label: 'Q版飛機',
+        bg: '#DBEAFE',
+        inner: `
+          <path d="M9 34c2-3 5-3 7 0 2-2 5-2 7 0" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M12 27l10-4 8-12c1.2-1.8 3.8-1.4 4.2.7l1.3 8.3 5.5 2c1.8.7 1.7 3.2-.1 3.8l-7.4 2.5-6.5 8.2c-1 1.3-3 1-3.6-.5l-2.4-6.2-8.2 1.2c-1.8.3-2.9-1.8-1.5-3.1l2.7-2.9z" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="29" cy="21" r="2" fill="#38BDF8"/>
+          <circle cx="25" cy="23" r="1.4" fill="#38BDF8"/>
+          <path d="M19 25l5-2" stroke="#E07A5F" stroke-width="2.4" stroke-linecap="round"/>
+        `,
+      },
+      capsule: {
+        label: '膠囊列車',
+        bg: '#FEF3C7',
+        inner: `
+          <path d="M6 37h36" stroke="#0F4C81" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M14 37v4M34 37v4" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="9" y="13" width="30" height="21" rx="7" fill="#F87171" stroke="#0F4C81" stroke-width="2.4"/>
+          <rect x="13" y="17" width="22" height="10" rx="4" fill="#E0F2FE" stroke="#0F4C81" stroke-width="2"/>
+          <circle cx="20" cy="22" r="1.5" fill="#0F4C81"/>
+          <circle cx="28" cy="22" r="1.5" fill="#0F4C81"/>
+          <path d="M22.5 24c1 .9 2 .9 3 0" stroke="#0F4C81" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <circle cx="15" cy="30" r="1.8" fill="#FDE047"/>
+          <circle cx="33" cy="30" r="1.8" fill="#FDE047"/>
+        `,
+      },
+      cablecar: {
+        label: '松島纜車',
+        bg: '#CFFAFE',
+        inner: `
+          <path d="M6 12l36-4" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 10v7" stroke="#0F4C81" stroke-width="2.4"/>
+          <rect x="13" y="17" width="22" height="17" rx="6" fill="#38BDF8" stroke="#0F4C81" stroke-width="2.4"/>
+          <rect x="16.5" y="20" width="15" height="7.5" rx="3" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.8"/>
+          <circle cx="21" cy="23.8" r="1.3" fill="#0F4C81"/>
+          <circle cx="27" cy="23.8" r="1.3" fill="#0F4C81"/>
+          <path d="M8 40c3-2.5 6-2.5 9 0s6 2.5 9 0 6-2.5 9 0 6 2.5 5 0" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      soup: {
+        label: '湯飯美食',
+        bg: '#FFEDD5',
+        inner: `
+          <path d="M17 14c0-2.5 2-3 2-5M24 13c0-2.5 2-3 2-5M31 14c0-2.5 2-3 2-5" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M10 23h28c0 9-5.5 14-14 14s-14-5-14-14z" fill="#334155" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <ellipse cx="24" cy="23" rx="14" ry="4" fill="#FED7AA" stroke="#0F4C81" stroke-width="2.2"/>
+          <circle cx="20" cy="23" r="1.6" fill="#EF4444"/>
+          <circle cx="27" cy="22.5" r="1.8" fill="#22C55E"/>
+          <path d="M17 37h14" stroke="#0F4C81" stroke-width="2.8" stroke-linecap="round"/>
+        `,
+      },
+      bbq: {
+        label: '韓式烤肉',
+        bg: '#FEE2E2',
+        inner: `
+          <ellipse cx="24" cy="28" rx="15" ry="10" fill="#475569" stroke="#0F4C81" stroke-width="2.4"/>
+          <ellipse cx="24" cy="27" rx="11.5" ry="6.5" fill="#94A3B8" stroke="#0F4C81" stroke-width="1.8"/>
+          <rect x="16" y="24" width="8" height="5" rx="2.5" fill="#E07A5F" stroke="#7C2D12" stroke-width="1.6" transform="rotate(-10 16 24)"/>
+          <rect x="25" y="25" width="8" height="5" rx="2.5" fill="#F87171" stroke="#7C2D12" stroke-width="1.6" transform="rotate(12 25 25)"/>
+          <path d="M19 15c0-2.5 2.5-3.5 2.5-6M27 14c0-2.5 2.5-3.5 2.5-6" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      cafe: {
+        label: '咖啡吐司',
+        bg: '#FEF9C3',
+        inner: `
+          <path d="M13 18h19v13a8 8 0 01-8 8h-3a8 8 0 01-8-8V18z" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M32 21h3.5a3.5 3.5 0 010 7H32" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M14 18h17v4H14z" fill="#D97706" opacity="0.35"/>
+          <circle cx="19.5" cy="27" r="1.4" fill="#0F4C81"/>
+          <circle cx="25.5" cy="27" r="1.4" fill="#0F4C81"/>
+          <path d="M21 29.8c1 .9 2 .9 3 0" stroke="#E07A5F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M19 13c0-2 1.5-2.5 1.5-4M25 13c0-2 1.5-2.5 1.5-4" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      tower: {
+        label: '高塔夜景',
+        bg: '#E0E7FF',
+        inner: `
+          <path d="M24 7v5" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M18 39l3-24h6l3 24H18z" fill="#93C5FD" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="16" y="15" width="16" height="6" rx="3" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.2"/>
+          <path d="M12 39h24" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M11 13l1.2 2.4 2.4 1.2-2.4 1.2L11 20l-1.2-2.2-2.4-1.2 2.4-1.2L11 13z" fill="#FBBF24"/>
+          <circle cx="37" cy="14" r="2.2" fill="#FDE047"/>
+        `,
+      },
+      luge: {
+        label: '斜坡滑車',
+        bg: '#DCFCE7',
+        inner: `
+          <path d="M10 31l4-9h16l7 5v4H10z" fill="#34D399" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="22" cy="17" r="4.5" fill="#FDE047" stroke="#0F4C81" stroke-width="2.2"/>
+          <circle cx="16" cy="33" r="4" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.4"/>
+          <circle cx="32" cy="33" r="4" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.4"/>
+          <path d="M7 22h5M6 26h4" stroke="#E07A5F" stroke-width="2.2" stroke-linecap="round"/>
+        `,
+      },
+      spa: {
+        label: '汗蒸羊角',
+        bg: '#FCE7F3',
+        inner: `
+          <circle cx="13" cy="19" r="5.5" fill="#FDE68A" stroke="#0F4C81" stroke-width="2.3"/>
+          <circle cx="35" cy="19" r="5.5" fill="#FDE68A" stroke="#0F4C81" stroke-width="2.3"/>
+          <circle cx="24" cy="26" r="11" fill="#FFFBEB" stroke="#0F4C81" stroke-width="2.4"/>
+          <path d="M14 21c3-5 17-5 20 0" fill="#FDE68A" stroke="#0F4C81" stroke-width="2.2"/>
+          <circle cx="20" cy="26" r="1.5" fill="#0F4C81"/>
+          <circle cx="28" cy="26" r="1.5" fill="#0F4C81"/>
+          <circle cx="17.5" cy="29" r="2" fill="#FDA4AF" opacity="0.8"/>
+          <circle cx="30.5" cy="29" r="2" fill="#FDA4AF" opacity="0.8"/>
+          <path d="M22 29.5c1 1 3 1 4 0" stroke="#0F4C81" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      shop: {
+        label: '逛街採買',
+        bg: '#FFE4E6',
+        inner: `
+          <path d="M18 18v-3a6 6 0 0112 0v3" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M12 18h24l-2 20H14l-2-20z" fill="#FB7185" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="20" cy="27" r="1.5" fill="#FFFFFF"/>
+          <circle cx="28" cy="27" r="1.5" fill="#FFFFFF"/>
+          <path d="M22 30.5c1.2 1 2.8 1 4 0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      beach: {
+        label: '海灘大橋',
+        bg: '#E0F2FE',
+        inner: `
+          <circle cx="35" cy="14" r="4" fill="#FDE047" stroke="#F59E0B" stroke-width="1.8"/>
+          <path d="M8 31h32" stroke="#0F4C81" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M15 31V18M33 31V18" stroke="#0F4C81" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M15 19c4 7 14 7 18 0" stroke="#E07A5F" stroke-width="2.2" fill="none"/>
+          <path d="M8 37c3-2.2 6-2.2 9 0s6 2.2 9 0 6-2.2 9 0 5 1.8 5 0" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        `,
+      },
+      hotel: {
+        label: '海景住宿',
+        bg: '#EDE9FE',
+        inner: `
+          <rect x="12" y="13" width="24" height="26" rx="4" fill="#A78BFA" stroke="#0F4C81" stroke-width="2.4"/>
+          <rect x="16.5" y="18" width="5" height="4.5" rx="1" fill="#FEF08A"/>
+          <rect x="26.5" y="18" width="5" height="4.5" rx="1" fill="#FEF08A"/>
+          <rect x="16.5" y="25.5" width="5" height="4.5" rx="1" fill="#FEF08A"/>
+          <rect x="26.5" y="25.5" width="5" height="4.5" rx="1" fill="#FEF08A"/>
+          <rect x="21" y="32" width="6" height="7" rx="1.5" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2"/>
+          <path d="M24 8l1.2 2.5h2.6l-2 1.6.8 2.4L24 13l-2.6 1.5.8-2.4-2-1.6h2.6L24 8z" fill="#FBBF24"/>
+        `,
+      },
+      village: {
+        label: '甘川彩村',
+        bg: '#FEF3C7',
+        inner: `
+          <rect x="9" y="23" width="13" height="14" rx="2" fill="#60A5FA" stroke="#0F4C81" stroke-width="2.2"/>
+          <path d="M7.5 23.5L15.5 16l8 7.5" fill="#F87171" stroke="#0F4C81" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="23" y="19" width="15" height="18" rx="2" fill="#FDE047" stroke="#0F4C81" stroke-width="2.2"/>
+          <path d="M21.5 19.5L30.5 11l9 8.5" fill="#34D399" stroke="#0F4C81" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="13" y="28" width="4" height="4" rx="1" fill="#FFFFFF"/>
+          <rect x="28" y="25" width="5" height="5" rx="1" fill="#FFFFFF"/>
+        `,
+      },
+    };
+
+    function renderIconSvgHtml(iconObj, size = 32) {
+      return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" fill="none">${iconObj.inner}</svg>`;
+    }
+
+    function inferQIcon(name = '') {
+      const n = String(name);
+      if (/機場|PUS|TPE|起飛|航班/.test(n)) return 'plane';
+      if (/膠囊|藍線|單軌/.test(n)) return 'capsule';
+      if (/纜車/.test(n)) return 'cablecar';
+      if (/湯飯|市場|海女|飯捲|Kimbap/.test(n)) return 'soup';
+      if (/烤肉|肋排|山莊|Dwitgogi|炸雞/.test(n)) return 'bbq';
+      if (/咖啡|Cafe|Egg Drop|Liberta|米菲|Miffy|田浦/.test(n)) return 'cafe';
+      if (/Sky|荒嶺山|觀景/.test(n)) return 'tower';
+      if (/Luge|滑車|滑索/.test(n)) return 'luge';
+      if (/Spa|汗蒸/.test(n)) return 'spa';
+      if (/百貨|Olive|OY|南浦|BIFF/.test(n)) return 'shop';
+      if (/飯店|酒店|Airbnb|退房|廣安里自由|最後採買/.test(n)) return 'hotel';
+      if (/甘川|手翻書/.test(n)) return 'village';
+      return 'beach';
+    }
+
+    function getQIcon(iconKey, fallbackName = '') {
+      if (iconKey && Q_ICONS[iconKey]) return Q_ICONS[iconKey];
+      return Q_ICONS[inferQIcon(fallbackName)] || Q_ICONS.beach;
+    }
+
+    /* 將舊版 lat/lng 座標相容轉換為手繪 SVG (x, y) 座標 */
+    function migrateStopXY(stop) {
+      if (typeof stop.x === 'number' && typeof stop.y === 'number' && !isNaN(stop.x) && !isNaN(stop.y)) {
+        return { x: Math.round(stop.x), y: Math.round(stop.y) };
+      }
+      const n = String(stop.name || '');
+      if (/機場|PUS/.test(n)) return { x: 95, y: 215 };
+      if (/機張/.test(n)) return { x: 725, y: 80 };
+      if (/Luge|滑車/.test(n)) return { x: 655, y: 130 };
+      if (/青沙浦|Liberta/.test(n)) return { x: 725, y: 215 };
+      if (/膠囊|X the Sky/.test(n)) return { x: 645, y: 255 };
+      if (/海雲台|天堂|Egg Drop|伍班長/.test(n)) return { x: 605, y: 255 };
+      if (/新世界|Spa/.test(n)) return { x: 525, y: 185 };
+      if (/廣安/.test(n)) return { x: 475, y: 295 };
+      if (/荒嶺山/.test(n)) return { x: 385, y: 215 };
+      if (/田浦/.test(n)) return { x: 325, y: 212 };
+      if (/西面|山莊/.test(n)) return { x: 265, y: 178 };
+      if (/單軌/.test(n)) return { x: 210, y: 275 };
+      if (/甘川/.test(n)) return { x: 155, y: 335 };
+      if (/松島/.test(n)) return { x: 225, y: 425 };
+      if (/海女/.test(n)) return { x: 340, y: 430 };
+      if (/Cafe AGE|滑索/.test(n)) return { x: 415, y: 445 };
+      if (/南浦|OY/.test(n)) return { x: 265, y: 360 };
+      return { x: 450, y: 260 };
+    }
+
+    /* 預設航班資料 */
+    const DEFAULT_FLIGHTS = [
+      {
+        id: 'outbound',
+        direction: '去程 Outbound',
+        airline: '長榮航空',
+        flightNumber: 'BR164',
+        date: '2026/12/29 (二)',
+        depTime: '14:25',
+        depCode: 'TPE',
+        depAirport: '桃園國際機場',
+        arrTime: '17:40',
+        arrCode: 'PUS',
+        arrAirport: '釜山金海國際機場',
+        terminal: '第二航廈 T2',
+        pnr: '',
+        seat: '',
+        notes: '建議提前 2.5 小時抵達機場報到',
+      },
+      {
+        id: 'return',
+        direction: '回程 Return',
+        airline: '長榮航空',
+        flightNumber: 'BR163',
+        date: '2027/01/03 (日)',
+        depTime: '18:55',
+        depCode: 'PUS',
+        depAirport: '釜山金海國際機場',
+        arrTime: '20:25',
+        arrCode: 'TPE',
+        arrAirport: '桃園國際機場',
+        terminal: '國際航廈',
+        pnr: '',
+        seat: '',
+        notes: '金海機場退稅與免稅店取貨預留時間',
+      },
+    ];
+
+    /* 預設待辦事項（含買保險、確認住宿預訂；不含鑽石灣遊艇） */
+    const DEFAULT_TODOS = [
+      { id: 'td-1', title: '膠囊列車', category: '行前預訂', dueDate: '2026-12-15', notes: '海雲台藍線公園尾浦站出發，提早線上搶熱門時段', completed: false },
+      { id: 'td-2', title: 'Busan Pass 線上購買', category: '行前預訂', dueDate: '2026-12-20', notes: '確認 24H / 48H 方案並先領取線上憑證', completed: false },
+      { id: 'td-3', title: '交通卡 (T-money / WOWPASS)', category: '行前預訂', dueDate: '', notes: '準備 T-money 或 WOWPASS 卡片與儲值', completed: false },
+      { id: 'td-4', title: '換韓幣', category: '行前預訂', dueDate: '2026-12-25', notes: '兌換現金（市場小吃、路邊攤使用）', completed: false },
+      { id: 'td-5', title: '韓國網路 (eSIM / SIM卡)', category: '行前預訂', dueDate: '2026-12-26', notes: '購買韓國 eSIM 或實體 SIM 卡', completed: false },
+      { id: 'td-6', title: '買保險', category: '行前預訂', dueDate: '2026-12-27', notes: '投保旅遊平安險＋班機延誤不便險', completed: false },
+      { id: 'td-7', title: '確認住宿預訂', category: '行前預訂', dueDate: '2026-12-22', notes: '確認海雲台釜山天堂酒店與廣安里 Airbnb 入住資訊', completed: false },
+      { id: 'td-8', title: '禦寒防風外套、發熱衣與暖暖包', category: '行李打包', dueDate: '2026-12-28', notes: '釜山海邊冬季海風大，建議準備圍巾與毛帽', completed: false },
+      { id: 'td-9', title: '韓國雙圓孔轉接頭 & 行動電源', category: '行李打包', dueDate: '2026-12-28', notes: '行動電源務必放隨身手提行李', completed: false },
+      { id: 'td-10', title: '下載 Naver Map / Kakao T / Papago', category: '其他待辦', dueDate: '2026-12-28', notes: '先在手機完成註冊與常用景點收藏', completed: false },
+    ];
+
+    /* 預設 11 間分區域美食清單（來自試算表「備註說明與連結」分頁） */
+    const DEFAULT_FOODS = [
+      {
+        id: 'fd-1',
+        area: '海雲台站 / 傳統市場方向',
+        name: '海雲台大海飯捲',
+        notes: '週四休息',
+        links: [{ title: 'Google 地圖 / 店家資訊', url: 'https://share.google/kV5ujbRR4c8UWJzjl' }],
+        visited: false,
+      },
+      {
+        id: 'fd-2',
+        area: '海雲台站 / 傳統市場方向',
+        name: '海雲台31cm海鮮刀削麵',
+        notes: '20:40最後點餐',
+        links: [{ title: '波比看世界食記', url: 'https://bobbytravel.tw/31cm-noodles/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-3',
+        area: '海雲台站 / 傳統市場方向',
+        name: 'Egg Drop 厚蛋吐司店',
+        notes: '',
+        links: [{ title: '小兔小安食記', url: 'https://twobunnytravel.tw/egg-drop-busan/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-4',
+        area: '海雲台站 / 傳統市場方向',
+        name: '名品糖餅',
+        notes: '週三休息！！',
+        links: [],
+        visited: false,
+      },
+      {
+        id: 'fd-5',
+        area: '海雲台站 / 傳統市場方向',
+        name: '尚國家飯捲 / 魚板湯 / 炸物',
+        notes: '週三休息',
+        links: [{ title: '尚國家食記攻略', url: 'https://shannysnote.com/haeundae-sanggugine/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-6',
+        area: '海雲台站 / 傳統市場方向',
+        name: '密陽血腸豬肉湯飯',
+        notes: '',
+        links: [{ title: '波比看世界食記', url: 'https://bobbytravel.tw/miryang-sundae/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-7',
+        area: '海雲台站 / 傳統市場方向',
+        name: '海雲台傳統市場',
+        notes: '烤盲鰻與在地市場小吃',
+        links: [{ title: '海雲台傳統市場攻略', url: 'https://twobunnytravel.tw/haeundae-traditional-market/#%E9%87%9C%E5%B1%B1%E7%83%A4%E7%9B%B2%E9%B0%BB_%EA%BC%BC%EC%9E%A5%EC%96%B4' }],
+        visited: false,
+      },
+      {
+        id: 'fd-8',
+        area: '海雲台站 / 傳統市場方向',
+        name: '小香牛排骨',
+        notes: '',
+        links: [{ title: '小香牛排骨食記', url: 'https://couplehuang.com/sohyang_galbi_jjim/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-9',
+        area: '尾浦方向',
+        name: '瓦房鱈魚湯',
+        notes: '',
+        links: [{ title: '瓦房鱈魚湯食記', url: 'https://lizzzstyle.tw/giwajib-daegutang/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-10',
+        area: '尾浦方向',
+        name: '極東豬肉湯飯',
+        notes: '',
+        links: [{ title: '極東豬肉湯飯食記', url: 'https://judyer.com/hudporksoup/' }],
+        visited: false,
+      },
+      {
+        id: 'fd-11',
+        area: '尾浦方向',
+        name: '水邊最高豬肉湯飯',
+        notes: '海雲台&尾浦皆有分店',
+        links: [{ title: '水邊最高豬肉湯飯食記', url: 'https://lizzzstyle.tw/su-byeon/' }],
+        visited: false,
+      },
+    ];
+
+    /* 預設 6 天行程資料（全部移除預設 transport -> ""，無停留時間，含更新後之機場與新世界百貨備註與連結） */
+    const DEFAULT_TRIP_DATA = [
+      {
+        id: 'day1',
+        date: '2026-12-29',
+        label: '12/29 (二)',
+        theme: '抵達海雲台',
+        hotel: '海雲台釜山天堂酒店',
+        timeline: [
+          { id: 'd1-t1', time: '14:25', title: '桃園機場出發 (BR164)', transport: '', notes: '長榮航空 BR164 飛往釜山', links: [], completed: false },
+          {
+            id: 'd1-t2',
+            time: '17:40',
+            title: '抵達釜山金海機場 (PUS)',
+            transport: '',
+            notes: '• UBER：國內線航廈1樓 Gate1前方有「預約車輛專用站牌」可以等車\n• 領 sim 卡 & Busan Pass',
+            links: [
+              { title: 'IG 機場 Uber 預約站牌教學', url: 'https://www.instagram.com/reel/Df9B4tSyGnQ/?evlk=MXV0eW0zMGdyNThhdA==' },
+            ],
+            completed: false,
+          },
+          {
+            id: 'd1-t3',
+            time: '20:00',
+            title: '豬肉湯飯 / 海雲台傳統市場',
+            transport: '',
+            notes: '晚餐品嚐釜山豬肉湯飯與傳統市場小吃',
+            links: [
+              { title: '海雲台傳統市場攻略', url: 'https://twobunnytravel.tw/haeundae-traditional-market/#%E9%87%9C%E5%B1%B1%E7%83%A4%E7%9B%B2%E9%B0%BB_%EA%BC%BC%EC%9E%A5%EC%96%B4' },
+              { title: '密陽血腸豬肉湯飯', url: 'https://bobbytravel.tw/miryang-sundae/' },
+            ],
+            completed: false,
+          },
+        ],
+        mapStops: [
+          {
+            id: 'd1-m1',
+            time: '17:40',
+            name: '抵達釜山金海機場 (PUS)',
+            icon: 'plane',
+            x: 95,
+            y: 215,
+            transport: '',
+            notes: '• UBER：國內線航廈1樓 Gate1前方有「預約車輛專用站牌」可以等車\n• 領 sim 卡 & Busan Pass',
+            links: [
+              { title: 'IG 機場 Uber 預約站牌教學', url: 'https://www.instagram.com/reel/Df9B4tSyGnQ/?evlk=MXV0eW0zMGdyNThhdA==' },
+            ],
+          },
+          { id: 'd1-m2', time: '19:00', name: '海雲台釜山天堂酒店', icon: 'hotel', x: 600, y: 258, transport: '', notes: '辦理入住放行李' },
+          { id: 'd1-m3', time: '20:00', name: '豬肉湯飯 / 海雲台傳統市場', icon: 'soup', x: 655, y: 205, transport: '', notes: '晚餐品嚐釜山豬肉湯飯與傳統市場小吃' },
+        ],
+      },
+      {
+        id: 'day2',
+        date: '2026-12-30',
+        label: '12/30 (三)',
+        theme: 'Busan Pass',
+        hotel: '海雲台釜山天堂酒店',
+        timeline: [
+          { id: 'd2-t1', time: '09:00', title: '膠囊列車', transport: '', notes: '海雲台藍線公園天空膠囊列車（須先預訂）', links: [], completed: false },
+          { id: 'd2-t2', time: '10:00', title: 'Liberta ＆ 青沙浦天空步道', transport: '', notes: '青沙浦海景咖啡廳與藍線公園天空步道', links: [], completed: false },
+          { id: 'd2-t4', time: '12:00', title: '機張市場', transport: '', notes: '午餐吃帝王蟹與海鮮料理', links: [], completed: false },
+          { id: 'd2-t5', time: '14:00', title: 'Skyline Luge', transport: '', notes: '釜山斜坡滑車（Busan Pass）', links: [], completed: false },
+          { id: 'd2-t6', time: '16:30', title: '米菲店', transport: '', notes: '海雲台 Miffy 咖啡廳與周邊選物', links: [], completed: false },
+          {
+            id: 'd2-t7',
+            time: '17:00',
+            title: 'Busan X the Sky',
+            transport: '',
+            notes: 'LCT 觀景台賞日落與高空夜景（Busan Pass）',
+            links: [{ title: 'Busan X the Sky 攻略', url: 'https://bobbytravel.tw/busan-x-the-sky/' }],
+            completed: false,
+          },
+          {
+            id: 'd2-t8',
+            time: '19:00',
+            title: '伍班長烤肉 / 小香牛排骨',
+            transport: '',
+            notes: '海雲台晚餐',
+            links: [{ title: '小香牛排骨食記', url: 'https://couplehuang.com/sohyang_galbi_jjim/' }],
+            completed: false,
+          },
+        ],
+        mapStops: [
+          { id: 'd2-m1', time: '09:00', name: '膠囊列車', icon: 'capsule', x: 642, y: 268, transport: '', notes: '海雲台藍線公園天空膠囊列車（須先預訂）' },
+          { id: 'd2-m2', time: '10:00', name: 'Liberta ＆ 青沙浦天空步道', icon: 'cafe', x: 726, y: 215, transport: '', notes: '青沙浦海景咖啡廳與藍線公園天空步道' },
+          { id: 'd2-m3', time: '12:00', name: '機張市場', icon: 'soup', x: 725, y: 78, transport: '', notes: '午餐吃帝王蟹與海鮮料理' },
+          { id: 'd2-m4', time: '14:00', name: 'Skyline Luge', icon: 'luge', x: 642, y: 128, transport: '', notes: '釜山斜坡滑車（Busan Pass）' },
+          { id: 'd2-m5', time: '17:00', name: 'Busan X the Sky', icon: 'tower', x: 572, y: 222, transport: '', notes: 'LCT 觀景台賞日落與高空夜景（順逛米菲店）' },
+          { id: 'd2-m6', time: '19:00', name: '伍班長烤肉 / 小香牛排骨', icon: 'bbq', x: 540, y: 288, transport: '', notes: '海雲台晚餐' },
+        ],
+      },
+      {
+        id: 'day3',
+        date: '2026-12-31',
+        label: '12/31 (四)',
+        theme: '移動日 & 跨年',
+        hotel: '廣安里 Airbnb',
+        timeline: [
+          {
+            id: 'd3-t1',
+            time: '10:30',
+            title: 'Egg Drop',
+            transport: '',
+            notes: '厚蛋吐司早餐',
+            links: [{ title: 'Egg Drop 釜山食記', url: 'https://twobunnytravel.tw/egg-drop-busan/' }],
+            completed: false,
+          },
+          { id: 'd3-t2', time: '12:00', title: '移動去廣安里', transport: '', notes: '前往廣安里 Airbnb 寄放行李', links: [], completed: false },
+          {
+            id: 'd3-t3',
+            time: '13:30',
+            title: '新世界百貨 / Spa Land',
+            transport: '',
+            notes: '在海雲台站和廣安站中間，都差三站',
+            links: [
+              { title: '釜山汗蒸幕比較', url: 'https://wenthetravelbegins.com/busan-korea-spa/' },
+            ],
+            completed: false,
+          },
+          { id: 'd3-t4', time: '19:00', title: '韓式炸雞 / Pyeonghwa Gimhae Dwitgogi Gwangalli', transport: '', notes: '廣安里跨年晚餐與夜景', links: [], completed: false },
+        ],
+        mapStops: [
+          { id: 'd3-m1', time: '10:30', name: 'Egg Drop', icon: 'cafe', x: 632, y: 255, transport: '', notes: '厚蛋吐司早餐' },
+          { id: 'd3-m2', time: '12:00', name: '廣安里 Airbnb', icon: 'hotel', x: 468, y: 292, transport: '', notes: '前往廣安里 Airbnb 寄放行李' },
+          {
+            id: 'd3-m3',
+            time: '13:30',
+            name: '新世界百貨 / Spa Land',
+            icon: 'spa',
+            x: 525,
+            y: 185,
+            transport: '',
+            notes: '在海雲台站和廣安站中間，都差三站',
+            links: [
+              { title: '釜山汗蒸幕比較', url: 'https://wenthetravelbegins.com/busan-korea-spa/' },
+            ],
+          },
+          { id: 'd3-m4', time: '19:00', name: '廣安里跨年晚餐', icon: 'bbq', x: 405, y: 325, transport: '', notes: '韓式炸雞 / Pyeonghwa Gimhae Dwitgogi Gwangalli' },
+        ],
+      },
+      {
+        id: 'day4',
+        date: '2027-01-01',
+        label: '1/1 (五)',
+        theme: 'Busan Pass',
+        hotel: '廣安里 Airbnb',
+        timeline: [
+          { id: 'd4-t1', time: '09:00', title: 'Arirang Kimbap restaurant', transport: '', notes: '早餐飯捲', links: [], completed: false },
+          { id: 'd4-t2', time: '10:00', title: '甘川文化村 & 手翻書', transport: '', notes: '10:00 手翻書開門（Busan Pass）', links: [], completed: false },
+          { id: 'd4-t3', time: '11:15', title: '松島纜車', transport: '', notes: '松島海上纜車（Busan Pass）', links: [], completed: false },
+          { id: 'd4-t4', time: '12:30', title: '影島海女村', transport: '', notes: '午餐海味拉麵與海女小吃', links: [], completed: false },
+          { id: 'd4-t5', time: '14:30', title: 'Cafe AGE & 空中滑索', transport: '', notes: '影島海景咖啡與太宗台/海邊滑索', links: [], completed: false },
+          { id: 'd4-t6', time: '19:00', title: '廣安里稻草烤肋排', transport: '', notes: '晚餐', links: [], completed: false },
+          { id: 'd4-t7', time: '21:00', title: '荒嶺山觀景台', transport: '', notes: '釜山百萬夜景', links: [], completed: false },
+        ],
+        mapStops: [
+          { id: 'd4-m1', time: '10:00', name: '甘川文化村 & 手翻書', icon: 'village', x: 155, y: 335, transport: '', notes: '10:00 手翻書開門（09:00 先吃 Arirang Kimbap）' },
+          { id: 'd4-m2', time: '11:15', name: '松島纜車', icon: 'cablecar', x: 225, y: 425, transport: '', notes: '松島海上纜車（Busan Pass）' },
+          { id: 'd4-m3', time: '12:30', name: '影島海女村', icon: 'soup', x: 335, y: 430, transport: '', notes: '午餐海味拉麵與海女小吃' },
+          { id: 'd4-m4', time: '14:30', name: 'Cafe AGE & 空中滑索', icon: 'cafe', x: 415, y: 445, transport: '', notes: '影島海景咖啡與太宗台/海邊滑索' },
+          { id: 'd4-m5', time: '19:00', name: '廣安里稻草烤肋排', icon: 'bbq', x: 482, y: 295, transport: '', notes: '晚餐' },
+          { id: 'd4-m6', time: '21:00', name: '荒嶺山觀景台', icon: 'tower', x: 382, y: 215, transport: '', notes: '釜山百萬夜景' },
+        ],
+      },
+      {
+        id: 'day5',
+        date: '2027-01-02',
+        label: '1/2 (六)',
+        theme: '西面 / 南浦洞',
+        hotel: '廣安里 Airbnb',
+        specialBadge: '👨‍👩‍👧‍👦 大人小孩分頭行動日',
+        specialNotice: '本日為「大人小孩分頭行動日」：本日大人與小孩完全分開行動，各自自由安排行程與用餐。',
+        timeline: [
+          { id: 'd5-t1', time: '10:00', title: '希望單軌列車 & OY 南浦 town', transport: '', notes: '大人小孩完全分開行動', links: [], completed: false },
+          { id: 'd5-t3', time: '14:00', title: '西面 / 田浦洞', transport: '', notes: '西面商圈與田浦咖啡街逛街（大人小孩完全分開行動）', links: [], completed: false },
+          { id: 'd5-t4', time: '18:30', title: '山莊1988 西面本店', transport: '', notes: '晚餐參考地點（當日完全分開行動）', links: [], completed: false },
+          { id: 'd5-t5', time: '20:00', title: '廣安里無人機秀', transport: '', notes: '週六晚間廣安里海灘無人機表演', links: [], completed: false },
+        ],
+        mapStops: [
+          { id: 'd5-m1', time: '10:00', name: '希望單軌列車', icon: 'capsule', x: 205, y: 272, transport: '', notes: '大人小孩完全分開行動' },
+          { id: 'd5-m2', time: '11:30', name: 'OY 南浦 town', icon: 'shop', x: 265, y: 360, transport: '', notes: '南浦洞採買（完全分開行動）' },
+          { id: 'd5-m3', time: '14:00', name: '西面 / 田浦洞', icon: 'cafe', x: 325, y: 212, transport: '', notes: '西面商圈與田浦咖啡街逛街（大人小孩完全分開行動）' },
+          { id: 'd5-m4', time: '18:30', name: '山莊1988 西面本店', icon: 'bbq', x: 265, y: 178, transport: '', notes: '晚餐參考地點（當日完全分開行動）' },
+          { id: 'd5-m5', time: '20:00', name: '廣安里無人機秀', icon: 'beach', x: 482, y: 295, transport: '', notes: '週六晚間廣安里海灘無人機表演' },
+        ],
+      },
+      {
+        id: 'day6',
+        date: '2027-01-03',
+        label: '1/3 (日)',
+        theme: '移動日',
+        hotel: '溫暖的家',
+        timeline: [
+          {
+            id: 'd6-t1',
+            time: '11:00',
+            title: '自由活動 / 補貨採買',
+            transport: '',
+            notes: '備案：新世界、樂天世界、松亭或海里團路',
+            links: [{ title: '海里團路散步攻略', url: 'https://www.bigfang.tw/blog/post/haeridangil-street-haeundae/amp' }],
+            completed: false,
+          },
+          { id: 'd6-t2', time: '15:30', title: '抵達釜山金海機場 (PUS)', transport: '', notes: '辦理登機與退稅', links: [], completed: false },
+          { id: 'd6-t3', time: '18:55', title: '釜山起飛 (BR163)', transport: '', notes: '長榮航空 BR163 返回台北', links: [], completed: false },
+          { id: 'd6-t4', time: '20:25', title: '抵達桃園機場 (TPE)', transport: '', notes: '平安返抵台灣', links: [], completed: false },
+        ],
+        mapStops: [
+          { id: 'd6-m1', time: '11:00', name: '自由活動 / 補貨採買', icon: 'hotel', x: 482, y: 295, transport: '', notes: '備案：新世界、樂天世界、松亭或海里團路' },
+          { id: 'd6-m2', time: '15:30', name: '抵達釜山金海機場 (PUS)', icon: 'plane', x: 100, y: 215, transport: '', notes: '辦理登機與退稅，BR163 18:55 返回台北' },
+        ],
+      },
+    ];
+
+    /*************************************************************************
+     * 2. 應用程式狀態
+     *************************************************************************/
+    let tripData = [];
+    let flightsData = [];
+    let foodsData = [];
+    let todosData = [];
+    let currentMainPage = 'itinerary';
+    let currentDayIndex = 0;
+    let currentViewTab = 'timeline';
+    let currentFoodAreaFilter = '全部區域';
+    let currentTodoFilter = '全部';
+
+    /* 手繪地圖互動狀態 */
+    let isPreviewTime = false;
+    let previewMinutes = 720; // 預設 12:00
+    let selectedStopId = null;
+    let isMapPickMode = false;
+    let confirmCallback = null;
+
+    /*************************************************************************
+     * 3. 釜山當地時區 (Asia/Seoul, KST / UTC+9) 工具函式
+     *************************************************************************/
+    function getKSTNowParts() {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      });
+      const parts = {};
+      formatter.formatToParts(new Date()).forEach((p) => {
+        if (p.type !== 'literal') parts[p.type] = p.value;
+      });
+      const hour = parts.hour === '24' ? 0 : parseInt(parts.hour, 10);
+      const minute = parseInt(parts.minute, 10);
+      const second = parseInt(parts.second, 10);
+      return {
+        year: parseInt(parts.year, 10),
+        month: parseInt(parts.month, 10),
+        day: parseInt(parts.day, 10),
+        hour,
+        minute,
+        second,
+        totalMinutes: hour * 60 + minute,
+        hhmm: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+      };
+    }
+
+    function timeStrToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return 9999;
+      const [h, m] = hhmm.split(':').map((v) => parseInt(v, 10));
+      if (isNaN(h) || isNaN(m)) return 9999;
+      return h * 60 + m;
+    }
+
+    function minutesToHHMM(totalMins) {
+      const clamped = Math.max(0, Math.min(1439, totalMins));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function getEffectiveMapMinutes() {
+      if (isPreviewTime) return previewMinutes;
+      return getKSTNowParts().totalMinutes;
+    }
+
+    /*************************************************************************
+     * 4. 資料存取與一般工具函式
+     *************************************************************************/
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadAllData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ITINERARY);
+        const parsed = saved ? JSON.parse(saved) : null;
+        tripData = Array.isArray(parsed) && parsed.length === 6 ? parsed : deepClone(DEFAULT_TRIP_DATA);
+      } catch {
+        tripData = deepClone(DEFAULT_TRIP_DATA);
+      }
+
+      // 相容舊資料：補齊 Q 版插畫與手繪地圖 x, y 座標，並移除 duration
+      tripData.forEach((day) => {
+        (day.timeline || []).forEach((item) => {
+          delete item.duration;
+          if (!Array.isArray(item.links)) item.links = [];
+        });
+        (day.mapStops || []).forEach((stop) => {
+          delete stop.duration;
+          if (!stop.icon || !Q_ICONS[stop.icon]) {
+            stop.icon = inferQIcon(stop.name);
+          }
+          const xy = migrateStopXY(stop);
+          stop.x = xy.x;
+          stop.y = xy.y;
+        });
+      });
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FLIGHTS);
+        const parsed = saved ? JSON.parse(saved) : null;
+        flightsData = Array.isArray(parsed) && parsed.length === 2 ? parsed : deepClone(DEFAULT_FLIGHTS);
+      } catch {
+        flightsData = deepClone(DEFAULT_FLIGHTS);
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FOODS);
+        const parsed = saved ? JSON.parse(saved) : null;
+        foodsData = Array.isArray(parsed) ? parsed : deepClone(DEFAULT_FOODS);
+      } catch {
+        foodsData = deepClone(DEFAULT_FOODS);
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_TODOS);
+        const parsed = saved ? JSON.parse(saved) : null;
+        todosData = Array.isArray(parsed) ? parsed : deepClone(DEFAULT_TODOS);
+      } catch {
+        todosData = deepClone(DEFAULT_TODOS);
+      }
+    }
+
+    function saveItinerary() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITINERARY, JSON.stringify(tripData));
+      } catch {
+        showToast('⚠️ 瀏覽器儲存空間不足');
+      }
+    }
+
+    function saveFlights() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FLIGHTS, JSON.stringify(flightsData));
+      } catch {
+        showToast('⚠️ 無法儲存航班資料');
+      }
+    }
+
+    function saveFoods() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FOODS, JSON.stringify(foodsData));
+      } catch {
+        showToast('⚠️ 無法儲存美食清單');
+      }
+    }
+
+    function saveTodos() {
+      try {
+        localStorage.setItem(STORAGE_KEY_TODOS, JSON.stringify(todosData));
+      } catch {
+        showToast('⚠️ 無法儲存待辦資料');
+      }
+    }
+
+    function sortByTime(arr) {
+      return arr.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getFallbackLinkTitle(url) {
+      try {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        return host || '相關貼文';
+      } catch {
+        return '相關貼文';
+      }
+    }
+
+    function getTimePeriodStyle(timeStr) {
+      const hour = parseInt((timeStr || '12:00').split(':')[0], 10);
+      if (isNaN(hour) || hour < 11) {
+        return {
+          label: '🌅 早晨',
+          dotBg: 'bg-amber-400',
+          ring: 'ring-amber-100',
+          pill: 'bg-amber-50 text-amber-800 border-amber-200',
+          timeBadge: 'bg-amber-500 text-white',
+        };
+      }
+      if (hour < 15) {
+        return {
+          label: '☀️ 午間',
+          dotBg: 'bg-sky-500',
+          ring: 'ring-sky-100',
+          pill: 'bg-sky-50 text-sky-800 border-sky-200',
+          timeBadge: 'bg-ocean text-white',
+        };
+      }
+      if (hour < 19) {
+        return {
+          label: '🌇 傍晚',
+          dotBg: 'bg-coral',
+          ring: 'ring-orange-100',
+          pill: 'bg-orange-50 text-coralDark border-orange-200',
+          timeBadge: 'bg-coral text-white',
+        };
+      }
+      return {
+        label: '🌙 夜晚',
+        dotBg: 'bg-indigo-500',
+        ring: 'ring-indigo-100',
+        pill: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        timeBadge: 'bg-indigo-600 text-white',
+      };
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /*************************************************************************
+     * 5. 主頁面切換 (行程規劃 vs 美食清單 vs 待辦事項)
+     *************************************************************************/
+    function switchMainPage(page) {
+      currentMainPage = page;
+      const itPage = document.getElementById('page-itinerary');
+      const fdPage = document.getElementById('page-foods');
+      const tdPage = document.getElementById('page-todos');
+
+      const topIt = document.getElementById('top-nav-itinerary');
+      const topFd = document.getElementById('top-nav-foods');
+      const topTd = document.getElementById('top-nav-todos');
+      const botIt = document.getElementById('bottom-nav-itinerary');
+      const botFd = document.getElementById('bottom-nav-foods');
+      const botTd = document.getElementById('bottom-nav-todos');
+
+      const topActive = 'touch-target rounded-xl font-bold text-xs sm:text-base transition flex items-center justify-center gap-1.5 bg-white text-ocean shadow-sm px-2';
+      const topInactive = 'touch-target rounded-xl font-bold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-ice hover:bg-white/10 px-2';
+      const botActive = 'relative flex flex-col items-center justify-center gap-0.5 text-ocean font-bold transition';
+      const botInactive = 'relative flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium transition';
+
+      itPage.classList.toggle('hidden', page !== 'itinerary');
+      fdPage.classList.toggle('hidden', page !== 'foods');
+      tdPage.classList.toggle('hidden', page !== 'todos');
+
+      topIt.className = page === 'itinerary' ? topActive : topInactive;
+      topFd.className = page === 'foods' ? topActive : topInactive;
+      topTd.className = page === 'todos' ? topActive : topInactive;
+
+      botIt.className = page === 'itinerary' ? botActive : botInactive;
+      botFd.className = page === 'foods' ? botActive : botInactive;
+      botTd.className = page === 'todos' ? botActive : botInactive;
+
+      if (page === 'itinerary' && currentViewTab === 'map') renderHandDrawnMap();
+      if (page === 'foods') renderFoodsPage();
+      if (page === 'todos') renderTodosPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*************************************************************************
+     * 6. 動態儀表板：出發倒數 (KST 時區準確計算) & 行程/待辦進度
+     *************************************************************************/
+    function getDepartureTargetDate() {
+      const day1 = tripData[0];
+      if (!day1) return { dateObj: new Date('2026-12-29T14:25:00+09:00'), label: '2026-12-29 14:25 KST' };
+      const sorted = sortByTime([...day1.timeline]);
+      const earliestTime = sorted.length > 0 && sorted[0].time ? sorted[0].time : '14:25';
+      return {
+        // 固定使用 +09:00 (Asia/Seoul KST) 解析，不受手機系統時區影響
+        dateObj: new Date(`${day1.date}T${earliestTime}:00+09:00`),
+        label: `${day1.date} ${earliestTime} KST`,
+      };
+    }
+
+    function updateCountdownAndKSTClock() {
+      const target = getDepartureTargetDate();
+      document.getElementById('countdown-target-label').textContent = `目標：${target.label}`;
+
+      const diff = target.dateObj.getTime() - Date.now();
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '0';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+      } else {
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000));
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      const kst = getKSTNowParts();
+      const clockEl = document.getElementById('kst-live-clock');
+      if (clockEl) clockEl.textContent = kst.hhmm;
+
+      if (!isPreviewTime && currentMainPage === 'itinerary' && currentViewTab === 'map') {
+        syncSliderToKST(kst.totalMinutes);
+        updateMapRouteAndAvatarOnly();
+      }
+    }
+
+    function updateDashboardStats() {
+      let totalTimeline = 0;
+      let completedTimeline = 0;
+      let totalMapStops = 0;
+
+      tripData.forEach((day) => {
+        totalTimeline += day.timeline.length;
+        completedTimeline += day.timeline.filter((item) => item.completed).length;
+        totalMapStops += day.mapStops.length;
+      });
+
+      const percent = totalTimeline === 0 ? 0 : Math.round((completedTimeline / totalTimeline) * 100);
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('progress-completed').textContent = String(completedTimeline);
+      document.getElementById('progress-total').textContent = String(totalTimeline);
+      document.getElementById('progress-map-total').textContent = String(totalMapStops);
+
+      const totalTodos = todosData.length;
+      const doneTodos = todosData.filter((t) => t.completed).length;
+      const pendingTodos = totalTodos - doneTodos;
+
+      document.getElementById('dash-todo-done').textContent = String(doneTodos);
+      document.getElementById('dash-todo-total').textContent = String(totalTodos);
+
+      const topFoodBadge = document.getElementById('top-food-badge');
+      const botFoodBadge = document.getElementById('bottom-food-badge');
+      if (topFoodBadge) topFoodBadge.textContent = String(foodsData.length);
+      if (botFoodBadge) botFoodBadge.textContent = String(foodsData.length);
+
+      const topBadge = document.getElementById('top-todo-badge');
+      const botBadge = document.getElementById('bottom-todo-badge');
+      if (pendingTodos > 0) {
+        topBadge.textContent = String(pendingTodos);
+        botBadge.textContent = String(pendingTodos);
+        topBadge.classList.remove('hidden');
+        botBadge.classList.remove('hidden');
+      } else {
+        topBadge.classList.add('hidden');
+        botBadge.classList.add('hidden');
+      }
+    }
+
+    /*************************************************************************
+     * 7. 航班資訊卡片渲染與編輯 (登機證風格)
+     *************************************************************************/
+    function toggleFlightsSection() {
+      const content = document.getElementById('flights-content');
+      const chevron = document.getElementById('flights-chevron');
+      content.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function renderFlights() {
+      const container = document.getElementById('flights-grid');
+      container.innerHTML = flightsData
+        .map((fl) => {
+          const isOut = fl.id === 'outbound';
+          return `
+            <article class="bg-white rounded-2xl shadow-sm border border-amber-900/10 overflow-hidden flex flex-col justify-between">
+              <div class="px-4 py-2.5 ${isOut ? 'bg-ocean' : 'bg-slate-800'} text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-md">${escapeHtml(fl.direction)}</span>
+                  <span class="text-sm font-bold">${escapeHtml(fl.airline)} ${escapeHtml(fl.flightNumber)}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="openFlightModal('${fl.id}')"
+                  class="min-h-[36px] px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition"
+                >
+                  ✏️ 編輯
+                </button>
+              </div>
+
+              <div class="p-4">
+                <div class="text-xs font-semibold text-slate-500 mb-3">📅 ${escapeHtml(fl.date)}</div>
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-2xl font-extrabold text-slate-900 leading-none">${escapeHtml(fl.depTime)}</div>
+                    <div class="text-sm font-bold text-ocean mt-1">${escapeHtml(fl.depCode)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(fl.depAirport)}</div>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center px-2">
+                    <div class="text-coral text-base">✈️</div>
+                    <div class="w-full border-t-2 border-dotted border-slate-300 my-1"></div>
+                    <div class="text-[11px] text-slate-400 font-medium">直飛</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-2xl font-extrabold text-slate-900 leading-none">${escapeHtml(fl.arrTime)}</div>
+                    <div class="text-sm font-bold text-ocean mt-1">${escapeHtml(fl.arrCode)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(fl.arrAirport)}</div>
+                  </div>
+                </div>
+
+                <div class="boarding-divider my-4 mx-1"></div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <div class="text-slate-400">航廈</div>
+                    <div class="font-bold text-slate-700 mt-0.5 truncate">${escapeHtml(fl.terminal || '-')}</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">訂位代號</div>
+                    <div class="font-bold text-slate-700 mt-0.5 truncate">${escapeHtml(fl.pnr || '未填寫')}</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">座位</div>
+                    <div class="font-bold text-slate-700 mt-0.5 truncate">${escapeHtml(fl.seat || '未選位')}</div>
+                  </div>
+                </div>
+                ${
+                  fl.notes
+                    ? `<div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500">📝 ${escapeHtml(fl.notes)}</div>`
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openFlightModal(id) {
+      const fl = flightsData.find((f) => f.id === id);
+      if (!fl) return;
+      document.getElementById('flight-modal-title').textContent = `✈️ 編輯${fl.id === 'outbound' ? '去程' : '回程'}航班`;
+      document.getElementById('fl-id').value = fl.id;
+      document.getElementById('fl-airline').value = fl.airline || '';
+      document.getElementById('fl-number').value = fl.flightNumber || '';
+      document.getElementById('fl-date').value = fl.date || '';
+      document.getElementById('fl-dep-time').value = fl.depTime || '';
+      document.getElementById('fl-arr-time').value = fl.arrTime || '';
+      document.getElementById('fl-terminal').value = fl.terminal || '';
+      document.getElementById('fl-pnr').value = fl.pnr || '';
+      document.getElementById('fl-seat').value = fl.seat || '';
+      document.getElementById('fl-notes').value = fl.notes || '';
+      document.getElementById('flight-modal').classList.remove('hidden');
+    }
+
+    function closeFlightModal() {
+      document.getElementById('flight-modal').classList.add('hidden');
+    }
+
+    function saveFlight(event) {
+      event.preventDefault();
+      const id = document.getElementById('fl-id').value;
+      const idx = flightsData.findIndex((f) => f.id === id);
+      if (idx === -1) return;
+
+      flightsData[idx] = {
+        ...flightsData[idx],
+        airline: document.getElementById('fl-airline').value.trim(),
+        flightNumber: document.getElementById('fl-number').value.trim(),
+        date: document.getElementById('fl-date').value.trim(),
+        depTime: document.getElementById('fl-dep-time').value.trim(),
+        arrTime: document.getElementById('fl-arr-time').value.trim(),
+        terminal: document.getElementById('fl-terminal').value.trim(),
+        pnr: document.getElementById('fl-pnr').value.trim().toUpperCase(),
+        seat: document.getElementById('fl-seat').value.trim(),
+        notes: document.getElementById('fl-notes').value.trim(),
+      };
+
+      saveFlights();
+      renderFlights();
+      closeFlightModal();
+      showToast('✈️ 已更新航班資訊');
+    }
+
+    /*************************************************************************
+     * 8. 時間軸渲染（無預設交通標籤、無停留時間、時間推進感 + 低存在感勾選鈕）
+     *************************************************************************/
+    function renderAllItinerary() {
+      renderFlights();
+      renderDayTabs();
+      renderDayHeader();
+      renderTimeline();
+      renderHandDrawnMap();
+      renderMapStopsList();
+      updateDashboardStats();
+      updateCountdownAndKSTClock();
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      container.innerHTML = tripData
+        .map((day, idx) => {
+          const isActive = idx === currentDayIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectDay(${idx})"
+              class="touch-target shrink-0 px-4 py-2 rounded-2xl text-left transition border ${
+                isActive
+                  ? 'bg-ocean text-white border-ocean shadow-md'
+                  : 'bg-paper text-slate-700 border-amber-900/10 hover:border-ocean/40'
+              }"
+            >
+              <div class="text-[11px] font-semibold ${isActive ? 'text-ice' : 'text-slate-400'}">Day ${idx + 1}</div>
+              <div class="text-sm font-bold whitespace-nowrap">${escapeHtml(day.label)}</div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderDayHeader() {
+      const day = tripData[currentDayIndex];
+      document.getElementById('current-day-badge').textContent = `Day ${currentDayIndex + 1}`;
+      document.getElementById('current-day-title').textContent = `${day.label} ${day.theme}`;
+      document.getElementById('current-day-hotel').textContent = `🏨 住宿：${day.hotel}`;
+      document.getElementById('badge-timeline-count').textContent = String(day.timeline.length);
+      document.getElementById('badge-map-count').textContent = String(day.mapStops.length);
+
+      const badgeEl = document.getElementById('current-day-special-badge');
+      const bannerEl = document.getElementById('current-day-special-banner');
+      const textEl = document.getElementById('current-day-special-text');
+
+      if (day.specialBadge) {
+        badgeEl.textContent = day.specialBadge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      if (day.specialNotice) {
+        textEl.textContent = day.specialNotice;
+        bannerEl.classList.remove('hidden');
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+    }
+
+    function renderTimeline() {
+      const day = tripData[currentDayIndex];
+      sortByTime(day.timeline);
+      const container = document.getElementById('timeline-list');
+
+      if (day.timeline.length === 0) {
+        container.innerHTML = `
+          <div class="bg-paper rounded-2xl p-8 text-center border border-dashed border-amber-900/20">
+            <div class="text-3xl mb-2">🗓️</div>
+            <p class="text-slate-600 font-medium">這一天目前沒有時間軸行程</p>
+            <p class="text-xs text-slate-400 mt-1">點擊右上方「＋ 新增行程」開始安排</p>
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHtml = day.timeline
+        .map((item, idx) => {
+          const isDone = !!item.completed;
+          const isLast = idx === day.timeline.length - 1;
+          const period = getTimePeriodStyle(item.time);
+          const links = Array.isArray(item.links) ? item.links : [];
+          const transportText = (item.transport || '').trim();
+
+          const linksHtml =
+            links.length > 0
+              ? `
+                <div class="flex flex-wrap gap-2 mt-3">
+                  ${links
+                    .map((lnk) => {
+                      const safeUrl = normalizeUrl(lnk.url);
+                      if (!safeUrl) return '';
+                      const label = lnk.title && lnk.title.trim() ? lnk.title.trim() : getFallbackLinkTitle(safeUrl);
+                      return `
+                        <a
+                          href="${escapeHtml(safeUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ice hover:bg-ocean text-ocean hover:text-white border border-ocean/20 text-xs sm:text-sm font-semibold transition active:scale-95"
+                        >
+                          <span>🔗</span>
+                          <span class="max-w-[190px] truncate">${escapeHtml(label)}</span>
+                          <span class="text-[10px] opacity-70">↗</span>
+                        </a>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+              : '';
+
+          // 僅當下一站有使用者主動輸入的交通方式時才顯示交通膠囊；否則保持乾淨的垂直推進間距
+          const nextItem = !isLast ? day.timeline[idx + 1] : null;
+          const nextTransport = nextItem && nextItem.transport ? nextItem.transport.trim() : '';
+          const flowConnectorHtml = !isLast
+            ? nextTransport
+              ? `
+                <div class="relative pl-10 sm:pl-12 py-2.5 flex items-center gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper/90 border border-amber-900/10 text-[11px] font-medium text-slate-500 shadow-2xs">
+                    <span class="text-ocean font-bold">↓</span>
+                    <span>${escapeHtml(nextTransport)}</span>
+                  </div>
+                </div>
+              `
+              : `<div class="h-3.5"></div>`
+            : '';
+
+          return `
+            <div class="relative">
+              <!-- 左側時段圓點 -->
+              <div class="absolute left-[13px] sm:left-[17px] top-5 z-10 w-4 h-4 rounded-full ${
+                isDone ? 'bg-emerald-400 ring-emerald-100' : `${period.dotBg} ${period.ring}`
+              } ring-4 border-2 border-white shadow-xs transition"></div>
+
+              <!-- 右側時間推進卡片 -->
+              <div class="pl-10 sm:pl-12">
+                <article class="relative bg-paper rounded-2xl p-4 shadow-sm border ${
+                  isDone ? 'border-emerald-200/80 bg-emerald-50/25 opacity-75' : 'border-amber-900/10'
+                } transition-all">
+
+                  <!-- 頂部列：醒目時間膠囊 + 時段標籤 + 低存在感右上角圓形勾選鈕 -->
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full ${
+                        isDone ? 'bg-emerald-600/80 text-white' : period.timeBadge
+                      } font-extrabold text-sm tracking-wide shadow-2xs">
+                        ${escapeHtml(item.time)}
+                      </span>
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-semibold ${period.pill}">
+                        ${period.label}
+                      </span>
+                    </div>
+
+                    <!-- 低調輕量圓形勾選鈕（保留 44px 以上手機觸控熱區） -->
+                    <button
+                      type="button"
+                      onclick="toggleTimelineComplete('${item.id}')"
+                      aria-label="${isDone ? '取消完成標記' : '標記此行程已完成'}"
+                      title="${isDone ? '已完成（點擊取消）' : '輕點標記完成'}"
+                      class="w-11 h-11 -mt-2 -mr-2 flex items-center justify-center shrink-0 rounded-full group focus:outline-none"
+                    >
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition ${
+                        isDone
+                          ? 'bg-emerald-100 text-emerald-600 border border-emerald-200'
+                          : 'bg-transparent text-transparent border border-dashed border-slate-300 group-hover:border-slate-400 group-hover:bg-slate-50'
+                      }">
+                        ✓
+                      </span>
+                    </button>
+                  </div>
+
+                  <!-- 景點主標題 -->
+                  <h4 class="text-base sm:text-[17px] font-bold ${
+                    isDone ? 'line-through text-slate-400' : 'text-slate-800'
+                  } break-words pr-6">
+                    ${escapeHtml(item.title)}
+                  </h4>
+
+                  <!-- 僅當使用者主動輸入交通方式時顯示 -->
+                  ${
+                    transportText
+                      ? `<div class="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-slate-500 bg-cream border border-amber-900/10 px-2.5 py-0.5 rounded-lg">
+                           <span>🚌</span>
+                           <span>${escapeHtml(transportText)}</span>
+                         </div>`
+                      : ''
+                  }
+
+                  <!-- 備註 -->
+                  ${
+                    item.notes
+                      ? `<p class="text-sm text-slate-600 mt-2 leading-relaxed break-words whitespace-pre-line">📝 ${escapeHtml(item.notes)}</p>`
+                      : ''
+                  }
+
+                  <!-- 多筆相關貼文連結按鈕 -->
+                  ${linksHtml}
+
+                  <!-- 編輯與刪除按鈕（手機 48px 好點擊） -->
+                  <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-amber-900/10">
+                    <button
+                      type="button"
+                      onclick="openTimelineModal('${item.id}')"
+                      class="touch-target rounded-xl bg-ice/80 hover:bg-ocean/15 text-ocean font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>✏️</span>
+                      <span>編輯</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteTimeline('${item.id}')"
+                      class="touch-target rounded-xl bg-red-50/80 hover:bg-red-100 text-red-600 font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>🗑️</span>
+                      <span>刪除</span>
+                    </button>
+                  </div>
+                </article>
+              </div>
+
+              ${flowConnectorHtml}
+            </div>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="relative pb-2">
+          <div class="timeline-track-gradient absolute left-[19px] sm:left-[23px] top-6 bottom-6 w-1 rounded-full opacity-75"></div>
+          ${itemsHtml}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. 簡化手繪風 SVG 地圖渲染（實線/虛線、我頭像移動、滑桿預覽、點站看行程）
+     *************************************************************************/
+    function computeAvatarPosition(stops, effectiveMins) {
+      if (!stops || stops.length === 0) {
+        return {
+          currentIdx: -1,
+          avatarStop: null,
+          statusText: '這一天尚未新增地圖站點',
+        };
+      }
+
+      let lastReachedIdx = -1;
+      for (let i = 0; i < stops.length; i++) {
+        if (timeStrToMinutes(stops[i].time) <= effectiveMins) {
+          lastReachedIdx = i;
+        }
+      }
+
+      if (lastReachedIdx === -1) {
+        return {
+          currentIdx: -1,
+          avatarStop: stops[0],
+          statusText: `尚未出發，即將前往：${stops[0].name}（${stops[0].time}）`,
+        };
+      }
+
+      if (lastReachedIdx === stops.length - 1) {
+        return {
+          currentIdx: lastReachedIdx,
+          avatarStop: stops[lastReachedIdx],
+          statusText: `預計已抵達當日終點：${stops[lastReachedIdx].name}`,
+        };
+      }
+
+      const curr = stops[lastReachedIdx];
+      const next = stops[lastReachedIdx + 1];
+      return {
+        currentIdx: lastReachedIdx,
+        avatarStop: curr,
+        statusText: `現在預計在：${curr.name}（下一站 ${next.time} ${next.name}）`,
+      };
+    }
+
+    function buildCurvedPathD(p1, p2, segIndex) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const curveOffset = Math.min(34, dist * 0.16) * (segIndex % 2 === 0 ? -1 : 1);
+      const cx = mx + (-dy / dist) * curveOffset;
+      const cy = my + (dx / dist) * curveOffset;
+      return `M ${p1.x} ${p1.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x} ${p2.y}`;
+    }
+
+    function syncSliderToKST(kstMinutes) {
+      const slider = document.getElementById('map-time-slider');
+      const readout = document.getElementById('slider-time-readout');
+      if (!slider || !readout) return;
+      const clamped = Math.max(360, Math.min(1440, kstMinutes));
+      slider.value = String(clamped);
+      readout.textContent = minutesToHHMM(kstMinutes);
+    }
+
+    function handleTimeSliderInput(val) {
+      const mins = parseInt(val, 10);
+      isPreviewTime = true;
+      previewMinutes = mins >= 1440 ? 1439 : mins;
+      const hhmm = minutesToHHMM(previewMinutes);
+
+      document.getElementById('slider-time-readout').textContent = hhmm;
+      document.getElementById('preview-time-label').textContent = hhmm;
+      document.getElementById('preview-mode-badge').classList.remove('hidden');
+      updateMapRouteAndAvatarOnly();
+    }
+
+    function resetToRealKST() {
+      isPreviewTime = false;
+      const kst = getKSTNowParts();
+      document.getElementById('preview-mode-badge').classList.add('hidden');
+      document.getElementById('kst-live-clock').textContent = kst.hhmm;
+      syncSliderToKST(kst.totalMinutes);
+      updateMapRouteAndAvatarOnly();
+      showToast(`🇰🇷 已同步至釜山即時時間 ${kst.hhmm} KST`);
+    }
+
+    function updateMapRouteAndAvatarOnly() {
+      const day = tripData[currentDayIndex];
+      const stops = sortByTime([...day.mapStops]);
+      const effectiveMins = getEffectiveMapMinutes();
+      const { currentIdx, avatarStop, statusText } = computeAvatarPosition(stops, effectiveMins);
+
+      document.getElementById('avatar-status-text').textContent = statusText;
+
+      const routesLayer = document.getElementById('svg-routes-layer');
+      let routesHtml = '';
+      for (let i = 0; i < stops.length - 1; i++) {
+        const d = buildCurvedPathD(stops[i], stops[i + 1], i);
+        const isPassed = currentIdx > i;
+        if (isPassed) {
+          routesHtml += `
+            <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" opacity="0.7" />
+            <path d="${d}" fill="none" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round" />
+          `;
+        } else {
+          routesHtml += `
+            <path d="${d}" fill="none" stroke="#7C98B3" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round" opacity="0.88" />
+          `;
+        }
+      }
+      routesLayer.innerHTML = routesHtml;
+
+      const avatarEl = document.getElementById('me-avatar-group');
+      if (avatarStop) {
+        avatarEl.style.display = 'block';
+        const ax = Math.max(26, Math.min(774, avatarStop.x - 24));
+        const ay = Math.max(40, Math.min(490, avatarStop.y - 24));
+        avatarEl.style.transform = `translate(${ax}px, ${ay}px)`;
+      } else {
+        avatarEl.style.display = 'none';
+      }
+    }
+
+    function renderHandDrawnMap() {
+      const day = tripData[currentDayIndex];
+      const stops = sortByTime(day.mapStops);
+      const effectiveMins = getEffectiveMapMinutes();
+      const { avatarStop } = computeAvatarPosition(stops, effectiveMins);
+
+      if (!stops.some((s) => s.id === selectedStopId)) {
+        selectedStopId = avatarStop ? avatarStop.id : (stops[0] ? stops[0].id : null);
+      }
+
+      if (!isPreviewTime) {
+        syncSliderToKST(getKSTNowParts().totalMinutes);
+      }
+
+      updateMapRouteAndAvatarOnly();
+
+      const stopsLayer = document.getElementById('svg-stops-layer');
+      stopsLayer.innerHTML = stops
+        .map((stop, idx) => {
+          const iconObj = getQIcon(stop.icon, stop.name);
+          const isSelected = stop.id === selectedStopId;
+          const shortName = stop.name.length > 9 ? stop.name.slice(0, 8) + '…' : stop.name;
+          const labelWidth = Math.max(58, Math.min(118, shortName.length * 12 + 16));
+
+          return `
+            <g
+              class="map-stop-node"
+              transform="translate(${stop.x}, ${stop.y})"
+              onclick="handleStopClick(event, '${stop.id}')"
+            >
+              <g class="stop-hover-scale">
+                ${
+                  isSelected
+                    ? `<circle cx="0" cy="0" r="30" fill="#E07A5F" fill-opacity="0.14" stroke="#E07A5F" stroke-width="2.6" stroke-dasharray="6 4" class="selected-ring-spin" />`
+                    : ''
+                }
+                <circle cx="0" cy="0" r="22" fill="${iconObj.bg}" stroke="#FFFFFF" stroke-width="3.5" filter="url(#sticker-shadow)" />
+                <g transform="translate(-15, -15) scale(0.625)">
+                  ${iconObj.inner}
+                </g>
+                <circle cx="17" cy="-16" r="10" fill="${isSelected ? '#0F4C81' : '#E07A5F'}" stroke="#FFFFFF" stroke-width="2" />
+                <text x="17" y="-12.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${idx + 1}</text>
+                <rect
+                  x="${-labelWidth / 2}"
+                  y="24"
+                  width="${labelWidth}"
+                  height="19"
+                  rx="9.5"
+                  fill="${isSelected ? '#0F4C81' : '#FFFFFF'}"
+                  fill-opacity="0.96"
+                  stroke="${isSelected ? '#0F4C81' : '#CBD5E1'}"
+                  stroke-width="1.4"
+                />
+                <text
+                  x="0"
+                  y="37"
+                  text-anchor="middle"
+                  font-size="10.5"
+                  font-weight="700"
+                  fill="${isSelected ? '#FFFFFF' : '#0F4C81'}"
+                >${escapeHtml(shortName)}</text>
+              </g>
+            </g>
+          `;
+        })
+        .join('');
+
+      renderSelectedStopCard();
+    }
+
+    function handleStopClick(event, stopId) {
+      if (isMapPickMode) return;
+      event.stopPropagation();
+      selectedStopId = stopId;
+      renderHandDrawnMap();
+      renderMapStopsList();
+      const cardEl = document.getElementById('selected-stop-card-container');
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderSelectedStopCard() {
+      const container = document.getElementById('selected-stop-card-container');
+      const day = tripData[currentDayIndex];
+      const stops = sortByTime([...day.mapStops]);
+      const idx = stops.findIndex((s) => s.id === selectedStopId);
+
+      if (idx === -1) {
+        container.innerHTML = `
+          <div class="bg-paper rounded-2xl p-6 text-center border border-dashed border-amber-900/20">
+            <div class="text-3xl mb-1.5">🗺️</div>
+            <p class="text-slate-600 font-semibold text-sm">尚未選擇地圖站點</p>
+            <p class="text-xs text-slate-400 mt-1">請點擊上方手繪地圖的 Q 版貼紙，或點「＋ 新增地圖站點」</p>
+          </div>
+        `;
+        return;
+      }
+
+      const stop = stops[idx];
+      const iconObj = getQIcon(stop.icon, stop.name);
+      const transportText = (stop.transport || '').trim();
+      const stopLinks = Array.isArray(stop.links) ? stop.links : [];
+      const stopLinksHtml =
+        stopLinks.length > 0
+          ? `
+            <div class="flex flex-wrap gap-2 mt-2.5">
+              ${stopLinks
+                .map((lnk) => {
+                  const safeUrl = normalizeUrl(lnk.url);
+                  if (!safeUrl) return '';
+                  const label = lnk.title && lnk.title.trim() ? lnk.title.trim() : getFallbackLinkTitle(safeUrl);
+                  return `
+                    <a
+                      href="${escapeHtml(safeUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ice hover:bg-ocean text-ocean hover:text-white border border-ocean/20 text-xs sm:text-sm font-semibold transition active:scale-95"
+                    >
+                      <span>🔗</span>
+                      <span class="max-w-[200px] truncate">${escapeHtml(label)}</span>
+                      <span class="text-[10px] opacity-70">↗</span>
+                    </a>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+          : '';
+
+      container.innerHTML = `
+        <article class="bg-paper rounded-3xl p-4 sm:p-5 shadow-md border-2 border-coral/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-coralDark bg-coral/15 px-3 py-1 rounded-full">
+              <span>📍</span>
+              <span>選中站點行程（第 ${idx + 1} 站）</span>
+            </span>
+            <span class="text-xs font-semibold text-slate-400">位置 (${stop.x}, ${stop.y})</span>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="relative shrink-0">
+              <div class="w-14 h-14 rounded-full border-3 border-white shadow-md flex items-center justify-center" style="background-color: ${iconObj.bg};">
+                ${renderIconSvgHtml(iconObj, 36)}
+              </div>
+              <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-ocean text-white border-2 border-white text-xs font-extrabold flex items-center justify-center">
+                ${idx + 1}
+              </span>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-lg bg-ocean text-white font-extrabold text-sm">
+                  ${escapeHtml(stop.time)}
+                </span>
+                <span class="px-2 py-0.5 rounded-lg bg-ice text-ocean text-xs font-semibold">
+                  ${escapeHtml(iconObj.label)}
+                </span>
+                ${
+                  transportText
+                    ? `<span class="px-2 py-0.5 rounded-lg bg-cream border border-amber-900/10 text-slate-600 text-xs font-medium">🚕 ${escapeHtml(transportText)}</span>`
+                    : ''
+                }
+              </div>
+              <h4 class="text-lg font-bold text-slate-800 break-words">${escapeHtml(stop.name)}</h4>
+              ${
+                stop.notes
+                  ? `<p class="text-sm text-slate-600 mt-1.5 leading-relaxed break-words whitespace-pre-line">📝 ${escapeHtml(stop.notes)}</p>`
+                  : `<p class="text-xs text-slate-400 mt-1">尚無備註，可點下方編輯補充</p>`
+              }
+              ${stopLinksHtml}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-amber-900/10">
+            <button
+              type="button"
+              onclick="openMapStopModal('${stop.id}')"
+              class="touch-target rounded-xl bg-ice hover:bg-ocean/15 text-ocean font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+            >
+              <span>✏️</span>
+              <span>編輯此站點</span>
+            </button>
+            <button
+              type="button"
+              onclick="confirmDeleteMapStop('${stop.id}')"
+              class="touch-target rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+            >
+              <span>🗑️</span>
+              <span>刪除此站點</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMapStopsList() {
+      const day = tripData[currentDayIndex];
+      sortByTime(day.mapStops);
+      const container = document.getElementById('map-stops-list');
+
+      if (day.mapStops.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = day.mapStops
+        .map((stop, idx) => {
+          const iconObj = getQIcon(stop.icon, stop.name);
+          const isSelected = stop.id === selectedStopId;
+          const transportText = (stop.transport || '').trim();
+          return `
+            <article
+              onclick="selectStopFromList('${stop.id}')"
+              class="cursor-pointer bg-paper rounded-2xl p-3.5 shadow-sm border transition ${
+                isSelected ? 'border-ocean ring-2 ring-ocean/15' : 'border-amber-900/10 hover:border-ocean/35'
+              }"
+            >
+              <div class="flex items-center gap-3">
+                <div class="relative shrink-0">
+                  <div class="w-11 h-11 rounded-full border-2 border-white shadow-sm flex items-center justify-center" style="background-color: ${iconObj.bg};">
+                    ${renderIconSvgHtml(iconObj, 28)}
+                  </div>
+                  <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full ${isSelected ? 'bg-ocean' : 'bg-coral'} text-white border-2 border-white text-[10px] font-extrabold flex items-center justify-center">
+                    ${idx + 1}
+                  </span>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-coral/15 text-coralDark font-bold text-xs">${escapeHtml(stop.time)}</span>
+                    <h5 class="font-bold text-slate-800 text-sm sm:text-base truncate">${escapeHtml(stop.name)}</h5>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-slate-500">
+                    ${transportText ? `<span>🚕 ${escapeHtml(transportText)}</span>` : ''}
+                    ${stop.notes ? `<span class="truncate max-w-[200px] sm:max-w-xs">📝 ${escapeHtml(stop.notes)}</span>` : ''}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                  <button
+                    type="button"
+                    onclick="openMapStopModal('${stop.id}')"
+                    aria-label="編輯站點"
+                    class="w-11 h-11 rounded-xl bg-ice hover:bg-ocean/15 text-ocean flex items-center justify-center text-sm"
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    type="button"
+                    onclick="confirmDeleteMapStop('${stop.id}')"
+                    aria-label="刪除站點"
+                    class="w-11 h-11 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center text-sm"
+                  >
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function selectStopFromList(stopId) {
+      selectedStopId = stopId;
+      renderHandDrawnMap();
+      renderMapStopsList();
+      document.getElementById('svg-map-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function handleSvgMapClick(event) {
+      if (!isMapPickMode) return;
+      const svg = document.getElementById('busan-handdrawn-svg');
+      const rect = svg.getBoundingClientRect();
+      const rawX = ((event.clientX - rect.left) / rect.width) * 800;
+      const rawY = ((event.clientY - rect.top) / rect.height) * 520;
+      const x = Math.round(Math.max(25, Math.min(775, rawX)));
+      const y = Math.round(Math.max(25, Math.min(495, rawY)));
+
+      document.getElementById('ms-x').value = String(x);
+      document.getElementById('ms-y').value = String(y);
+      cancelMapPickMode();
+      document.getElementById('map-modal').classList.remove('hidden');
+      showToast(`📍 已設定手繪地圖座標 (${x}, ${y})`);
+    }
+
+    function startMapPickMode() {
+      isMapPickMode = true;
+      document.getElementById('map-modal').classList.add('hidden');
+      document.getElementById('map-pick-banner').classList.remove('hidden');
+      document.getElementById('svg-map-wrapper').classList.add('ring-4', 'ring-amber-400', 'cursor-crosshair');
+      document.getElementById('svg-map-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('請直接點擊手繪地圖設定位置');
+    }
+
+    function cancelMapPickMode() {
+      isMapPickMode = false;
+      document.getElementById('map-pick-banner').classList.add('hidden');
+      document.getElementById('svg-map-wrapper').classList.remove('ring-4', 'ring-amber-400', 'cursor-crosshair');
+    }
+
+    function applyPresetXY(val) {
+      if (!val) return;
+      const [x, y, name, iconKey] = val.split(',');
+      document.getElementById('ms-x').value = x;
+      document.getElementById('ms-y').value = y;
+      if (!document.getElementById('ms-name').value.trim()) {
+        document.getElementById('ms-name').value = name;
+      }
+      if (iconKey && Q_ICONS[iconKey]) {
+        renderQIconPicker(iconKey);
+      }
+    }
+
+    function renderQIconPicker(selectedKey) {
+      const container = document.getElementById('ms-icon-picker');
+      const keyToSelect = Q_ICONS[selectedKey] ? selectedKey : 'beach';
+      document.getElementById('ms-icon').value = keyToSelect;
+      document.getElementById('ms-icon-selected-label').textContent = Q_ICONS[keyToSelect].label;
+
+      container.innerHTML = Object.entries(Q_ICONS)
+        .map(([key, obj]) => {
+          const isSelected = key === keyToSelect;
+          return `
+            <button
+              type="button"
+              onclick="selectQIcon('${key}')"
+              class="p-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 transition active:scale-95 ${
+                isSelected
+                  ? 'border-ocean bg-white shadow-sm ring-2 ring-ocean/20'
+                  : 'border-transparent bg-white/75 hover:bg-white hover:border-slate-200'
+              }"
+            >
+              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: ${obj.bg};">
+                ${renderIconSvgHtml(obj, 28)}
+              </div>
+              <span class="text-[11px] font-semibold ${isSelected ? 'text-ocean' : 'text-slate-600'} leading-tight truncate max-w-full">
+                ${escapeHtml(obj.label)}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectQIcon(key) {
+      renderQIconPicker(key);
+    }
+
+    function openMapStopModal(editId = null) {
+      const modal = document.getElementById('map-modal');
+      const titleEl = document.getElementById('map-modal-title');
+      document.getElementById('map-form').reset();
+      document.getElementById('ms-preset').value = '';
+
+      if (editId) {
+        const stop = tripData[currentDayIndex].mapStops.find((m) => m.id === editId);
+        if (!stop) return;
+        titleEl.textContent = '編輯手繪地圖站點';
+        document.getElementById('ms-id').value = stop.id;
+        document.getElementById('ms-time').value = stop.time || '';
+        document.getElementById('ms-name').value = stop.name || '';
+        document.getElementById('ms-x').value = stop.x;
+        document.getElementById('ms-y').value = stop.y;
+        document.getElementById('ms-notes').value = stop.notes || '';
+        setTransportField('ms', stop.transport || '');
+        renderQIconPicker(stop.icon || inferQIcon(stop.name));
+      } else {
+        titleEl.textContent = `新增 Day ${currentDayIndex + 1} 手繪站點`;
+        document.getElementById('ms-id').value = '';
+        document.getElementById('ms-time').value = '12:00';
+        document.getElementById('ms-x').value = '480';
+        document.getElementById('ms-y').value = '295';
+        setTransportField('ms', '');
+        renderQIconPicker('beach');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeMapStopModal() {
+      document.getElementById('map-modal').classList.add('hidden');
+    }
+
+    function saveMapStop(event) {
+      event.preventDefault();
+      const id = document.getElementById('ms-id').value;
+      const time = document.getElementById('ms-time').value.trim();
+      const name = document.getElementById('ms-name').value.trim();
+      const x = Math.round(Math.max(25, Math.min(775, parseFloat(document.getElementById('ms-x').value))));
+      const y = Math.round(Math.max(25, Math.min(495, parseFloat(document.getElementById('ms-y').value))));
+      const icon = document.getElementById('ms-icon').value || inferQIcon(name);
+      const transport = getTransportField('ms');
+      const notes = document.getElementById('ms-notes').value.trim();
+
+      if (!time || !name || isNaN(x) || isNaN(y)) return;
+
+      const day = tripData[currentDayIndex];
+      let savedId = id;
+      if (id) {
+        const idx = day.mapStops.findIndex((m) => m.id === id);
+        if (idx !== -1) {
+          day.mapStops[idx] = { ...day.mapStops[idx], time, name, x, y, icon, transport, notes };
+        }
+        showToast('✅ 已更新手繪站點並重新連線');
+      } else {
+        savedId = 'ms-' + Date.now();
+        day.mapStops.push({ id: savedId, time, name, x, y, icon, transport, notes });
+        showToast('✅ 已新增手繪站點並重新連線');
+      }
+
+      sortByTime(day.mapStops);
+      selectedStopId = savedId;
+      saveItinerary();
+      closeMapStopModal();
+      renderAllItinerary();
+    }
+
+    function confirmDeleteMapStop(id) {
+      const stop = tripData[currentDayIndex].mapStops.find((m) => m.id === id);
+      if (!stop) return;
+      openConfirmModal({
+        title: '確認刪除地圖站點',
+        desc: `確定要刪除地圖站點「${stop.time} ${stop.name}」嗎？（不會影響時間軸行程）`,
+        okText: '確認刪除',
+        onConfirm: () => {
+          tripData[currentDayIndex].mapStops = tripData[currentDayIndex].mapStops.filter((m) => m.id !== id);
+          if (selectedStopId === id) selectedStopId = null;
+          saveItinerary();
+          renderAllItinerary();
+          showToast('🗑️ 已刪除該地圖站點');
+        },
+      });
+    }
+
+    /*************************************************************************
+     * 10. 交通方式輔助 & 時間軸 CRUD
+     *************************************************************************/
+    function handleTransportSelectChange(prefix) {
+      const sel = document.getElementById(`${prefix}-transport-select`);
+      const customInput = document.getElementById(`${prefix}-transport-custom`);
+      if (sel.value === '__custom__') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      }
+    }
+
+    function setTransportField(prefix, value) {
+      const sel = document.getElementById(`${prefix}-transport-select`);
+      const customInput = document.getElementById(`${prefix}-transport-custom`);
+      const val = (value || '').trim();
+      if (!val) {
+        sel.value = '';
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      } else if (PRESET_TRANSPORTS.includes(val)) {
+        sel.value = val;
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      } else {
+        sel.value = '__custom__';
+        customInput.classList.remove('hidden');
+        customInput.value = val;
+      }
+    }
+
+    function getTransportField(prefix) {
+      const sel = document.getElementById(`${prefix}-transport-select`);
+      const customInput = document.getElementById(`${prefix}-transport-custom`);
+      return sel.value === '__custom__' ? customInput.value.trim() : sel.value;
+    }
+
+    function addLinkRow(title = '', url = '') {
+      const container = document.getElementById('tl-links-container');
+      const row = document.createElement('div');
+      row.className = 'link-row bg-white p-2.5 rounded-xl border border-slate-200 space-y-2';
+      row.innerHTML = `
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            class="link-title-input flex-1 px-3 py-2 rounded-lg border border-slate-300 focus:border-ocean outline-none"
+            placeholder="連結名稱（選填，如：Threads 心得）"
+            value="${escapeHtml(title)}"
+          />
+          <button
+            type="button"
+            onclick="this.closest('.link-row').remove()"
+            aria-label="刪除此連結"
+            class="w-12 h-12 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold flex items-center justify-center shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+        <input
+          type="url"
+          class="link-url-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-ocean outline-none"
+          placeholder="貼上網址 https://..."
+          value="${escapeHtml(url)}"
+        />
+      `;
+      container.appendChild(row);
+    }
+
+    function toggleTimelineComplete(id) {
+      const day = tripData[currentDayIndex];
+      const item = day.timeline.find((t) => t.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveItinerary();
+        renderTimeline();
+        updateDashboardStats();
+      }
+    }
+
+    function openTimelineModal(editId = null) {
+      const modal = document.getElementById('timeline-modal');
+      const titleEl = document.getElementById('timeline-modal-title');
+      document.getElementById('timeline-form').reset();
+      document.getElementById('tl-links-container').innerHTML = '';
+
+      if (editId) {
+        const item = tripData[currentDayIndex].timeline.find((t) => t.id === editId);
+        if (!item) return;
+        titleEl.textContent = '編輯時間軸行程';
+        document.getElementById('tl-id').value = item.id;
+        document.getElementById('tl-time').value = item.time || '';
+        document.getElementById('tl-title').value = item.title || '';
+        document.getElementById('tl-notes').value = item.notes || '';
+        setTransportField('tl', item.transport || '');
+
+        const links = Array.isArray(item.links) ? item.links : [];
+        links.forEach((lnk) => addLinkRow(lnk.title || '', lnk.url || ''));
+      } else {
+        titleEl.textContent = `新增 Day ${currentDayIndex + 1} 行程`;
+        document.getElementById('tl-id').value = '';
+        document.getElementById('tl-time').value = '12:00';
+        setTransportField('tl', '');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeTimelineModal() {
+      document.getElementById('timeline-modal').classList.add('hidden');
+    }
+
+    function saveTimelineItem(event) {
+      event.preventDefault();
+      const id = document.getElementById('tl-id').value;
+      const time = document.getElementById('tl-time').value.trim();
+      const title = document.getElementById('tl-title').value.trim();
+      const transport = getTransportField('tl');
+      const notes = document.getElementById('tl-notes').value.trim();
+
+      if (!time || !title) return;
+
+      const links = [];
+      document.querySelectorAll('#tl-links-container .link-row').forEach((row) => {
+        const rawUrl = row.querySelector('.link-url-input').value.trim();
+        if (!rawUrl) return;
+        const url = normalizeUrl(rawUrl);
+        const rawTitle = row.querySelector('.link-title-input').value.trim();
+        links.push({
+          title: rawTitle || getFallbackLinkTitle(url),
+          url,
+        });
+      });
+
+      const day = tripData[currentDayIndex];
+      if (id) {
+        const idx = day.timeline.findIndex((t) => t.id === id);
+        if (idx !== -1) {
+          day.timeline[idx] = { ...day.timeline[idx], time, title, transport, notes, links };
+        }
+        showToast('✅ 已更新行程並依時間排序');
+      } else {
+        day.timeline.push({
+          id: 'tl-' + Date.now(),
+          time,
+          title,
+          transport,
+          notes,
+          links,
+          completed: false,
+        });
+        showToast('✅ 已新增行程並依時間排序');
+      }
+
+      sortByTime(day.timeline);
+      saveItinerary();
+      closeTimelineModal();
+      renderAllItinerary();
+    }
+
+    function confirmDeleteTimeline(id) {
+      const item = tripData[currentDayIndex].timeline.find((t) => t.id === id);
+      if (!item) return;
+      openConfirmModal({
+        title: '確認刪除行程',
+        desc: `確定要刪除「${item.time} ${item.title}」嗎？此操作無法復原。`,
+        okText: '確認刪除',
+        onConfirm: () => {
+          tripData[currentDayIndex].timeline = tripData[currentDayIndex].timeline.filter((t) => t.id !== id);
+          saveItinerary();
+          renderAllItinerary();
+          showToast('🗑️ 已刪除該筆行程');
+        },
+      });
+    }
+
+    function selectDay(index) {
+      currentDayIndex = index;
+      selectedStopId = null;
+      cancelMapPickMode();
+      renderAllItinerary();
+    }
+
+    function switchViewTab(tab) {
+      currentViewTab = tab;
+      const tlView = document.getElementById('view-timeline');
+      const mapView = document.getElementById('view-map');
+      const tlBtn = document.getElementById('tab-btn-timeline');
+      const mapBtn = document.getElementById('tab-btn-map');
+
+      if (tab === 'timeline') {
+        tlView.classList.remove('hidden');
+        mapView.classList.add('hidden');
+        tlBtn.className = 'touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-white text-ocean shadow-sm';
+        mapBtn.className = 'touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+      } else {
+        tlView.classList.add('hidden');
+        mapView.classList.remove('hidden');
+        mapBtn.className = 'touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-white text-ocean shadow-sm';
+        tlBtn.className = 'touch-target rounded-xl font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+        renderHandDrawnMap();
+      }
+    }
+
+    /*************************************************************************
+     * 11. 獨立「待辦事項頁面」渲染與 CRUD
+     *************************************************************************/
+    const TODO_FILTERS = ['全部', '行前預訂', '行李打包', '其他待辦', '未完成'];
+
+    function setTodoFilter(filter) {
+      currentTodoFilter = filter;
+      renderTodosPage();
+    }
+
+    function getCategoryStyle(category) {
+      if (category === '行前預訂') return 'bg-ocean/10 text-ocean';
+      if (category === '行李打包') return 'bg-coral/15 text-coralDark';
+      return 'bg-slate-100 text-slate-600';
+    }
+
+    function renderTodosPage() {
+      const total = todosData.length;
+      const done = todosData.filter((t) => t.completed).length;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('todo-done-count').textContent = String(done);
+      document.getElementById('todo-total-count').textContent = String(total);
+      document.getElementById('todo-percent').textContent = `${percent}%`;
+      document.getElementById('todo-progress-bar').style.width = `${percent}%`;
+
+      const filterBar = document.getElementById('todo-filter-bar');
+      filterBar.innerHTML = TODO_FILTERS.map((f) => {
+        const active = f === currentTodoFilter;
+        return `
+          <button
+            type="button"
+            onclick="setTodoFilter('${f}')"
+            class="touch-target shrink-0 px-4 py-2 rounded-2xl text-sm font-semibold transition border ${
+              active
+                ? 'bg-ocean text-white border-ocean shadow-sm'
+                : 'bg-paper text-slate-600 border-amber-900/10 hover:border-ocean/40'
+            }"
+          >
+            ${f}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = todosData.filter((t) => {
+        if (currentTodoFilter === '全部') return true;
+        if (currentTodoFilter === '未完成') return !t.completed;
+        return t.category === currentTodoFilter;
+      });
+
+      const listEl = document.getElementById('todo-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-paper rounded-2xl p-8 text-center border border-dashed border-amber-900/20">
+            <div class="text-3xl mb-2">✨</div>
+            <p class="text-slate-600 font-medium">此分類目前沒有待辦事項</p>
+            <p class="text-xs text-slate-400 mt-1">點擊上方「＋ 新增待辦」建立新項目</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((todo) => {
+          const isDone = !!todo.completed;
+          return `
+            <article class="bg-paper rounded-2xl p-4 shadow-sm border ${
+              isDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-amber-900/10'
+            } transition">
+              <div class="flex items-start gap-3">
+                <label class="flex items-center justify-center w-11 h-11 -ml-1.5 -mt-1 cursor-pointer shrink-0">
+                  <input
+                    type="checkbox"
+                    ${isDone ? 'checked' : ''}
+                    onchange="toggleTodoComplete('${todo.id}')"
+                    class="w-6 h-6 rounded-lg accent-ocean cursor-pointer"
+                  />
+                </label>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${getCategoryStyle(todo.category)}">
+                      ${escapeHtml(todo.category)}
+                    </span>
+                    ${
+                      todo.dueDate
+                        ? `<span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">📅 截止 ${escapeHtml(todo.dueDate)}</span>`
+                        : ''
+                    }
+                  </div>
+
+                  <h4 class="text-base font-bold ${isDone ? 'line-through text-slate-400' : 'text-slate-800'} break-words">
+                    ${escapeHtml(todo.title)}
+                  </h4>
+
+                  ${
+                    todo.notes
+                      ? `<p class="text-sm text-slate-600 mt-1 break-words">📝 ${escapeHtml(todo.notes)}</p>`
+                      : ''
+                  }
+
+                  <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-amber-900/10">
+                    <button
+                      type="button"
+                      onclick="openTodoModal('${todo.id}')"
+                      class="touch-target rounded-xl bg-ice hover:bg-ocean/15 text-ocean font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>✏️</span>
+                      <span>編輯</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteTodo('${todo.id}')"
+                      class="touch-target rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>🗑️</span>
+                      <span>刪除</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleTodoComplete(id) {
+      const item = todosData.find((t) => t.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveTodos();
+        renderTodosPage();
+        updateDashboardStats();
+      }
+    }
+
+    function openTodoModal(editId = null) {
+      const modal = document.getElementById('todo-modal');
+      const titleEl = document.getElementById('todo-modal-title');
+      document.getElementById('todo-form').reset();
+
+      if (editId) {
+        const todo = todosData.find((t) => t.id === editId);
+        if (!todo) return;
+        titleEl.textContent = '編輯待辦事項';
+        document.getElementById('td-id').value = todo.id;
+        document.getElementById('td-title').value = todo.title || '';
+        document.getElementById('td-category').value = todo.category || '行前預訂';
+        document.getElementById('td-due').value = todo.dueDate || '';
+        document.getElementById('td-notes').value = todo.notes || '';
+      } else {
+        titleEl.textContent = '新增待辦事項';
+        document.getElementById('td-id').value = '';
+        document.getElementById('td-category').value =
+          ['行前預訂', '行李打包', '其他待辦'].includes(currentTodoFilter) ? currentTodoFilter : '行前預訂';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeTodoModal() {
+      document.getElementById('todo-modal').classList.add('hidden');
+    }
+
+    function saveTodoItem(event) {
+      event.preventDefault();
+      const id = document.getElementById('td-id').value;
+      const title = document.getElementById('td-title').value.trim();
+      const category = document.getElementById('td-category').value;
+      const dueDate = document.getElementById('td-due').value;
+      const notes = document.getElementById('td-notes').value.trim();
+
+      if (!title) return;
+
+      if (id) {
+        const idx = todosData.findIndex((t) => t.id === id);
+        if (idx !== -1) {
+          todosData[idx] = { ...todosData[idx], title, category, dueDate, notes };
+        }
+        showToast('✅ 已更新待辦事項');
+      } else {
+        todosData.unshift({
+          id: 'td-' + Date.now(),
+          title,
+          category,
+          dueDate,
+          notes,
+          completed: false,
+        });
+        showToast('✅ 已新增待辦事項');
+      }
+
+      saveTodos();
+      closeTodoModal();
+      renderTodosPage();
+      updateDashboardStats();
+    }
+
+    function confirmDeleteTodo(id) {
+      const todo = todosData.find((t) => t.id === id);
+      if (!todo) return;
+      openConfirmModal({
+        title: '確認刪除待辦',
+        desc: `確定要刪除待辦事項「${todo.title}」嗎？`,
+        okText: '確認刪除',
+        onConfirm: () => {
+          todosData = todosData.filter((t) => t.id !== id);
+          saveTodos();
+          renderTodosPage();
+          updateDashboardStats();
+          showToast('🗑️ 已刪除該筆待辦');
+        },
+      });
+    }
+
+    /*************************************************************************
+     * 11.5 獨立「美食清單頁面」渲染與 CRUD（分區域 + 提醒徽章 + 多筆連結）
+     *************************************************************************/
+    function getUniqueFoodAreas() {
+      const baseAreas = ['海雲台站 / 傳統市場方向', '尾浦方向'];
+      const extraAreas = [];
+      foodsData.forEach((f) => {
+        const a = (f.area || '其他區域').trim();
+        if (!baseAreas.includes(a) && !extraAreas.includes(a)) extraAreas.push(a);
+      });
+      return [...baseAreas, ...extraAreas];
+    }
+
+    function setFoodAreaFilter(area) {
+      currentFoodAreaFilter = area;
+      renderFoodsPage();
+    }
+
+    function renderFoodNoteBadge(notes) {
+      const text = (notes || '').trim();
+      if (!text) return '';
+      if (/休息|公休/.test(text)) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold">⚠️ ${escapeHtml(text)}</span>`;
+      }
+      if (/點餐|營業|時間|\d{1,2}:\d{2}/.test(text)) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">⏰ ${escapeHtml(text)}</span>`;
+      }
+      if (/分店|皆有/.test(text)) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-ocean border border-sky-200 text-xs font-bold">📍 ${escapeHtml(text)}</span>`;
+      }
+      return `<p class="text-sm text-slate-600 mt-1.5 leading-relaxed break-words whitespace-pre-line">📝 ${escapeHtml(text)}</p>`;
+    }
+
+    function renderFoodsPage() {
+      const total = foodsData.length;
+      const visited = foodsData.filter((f) => f.visited).length;
+      document.getElementById('food-total-count').textContent = String(total);
+      document.getElementById('food-visited-count').textContent = String(visited);
+
+      const allAreas = getUniqueFoodAreas();
+      if (currentFoodAreaFilter !== '全部區域' && !allAreas.includes(currentFoodAreaFilter)) {
+        currentFoodAreaFilter = '全部區域';
+      }
+
+      const filterBar = document.getElementById('food-area-filter-bar');
+      const filters = ['全部區域', ...allAreas];
+      filterBar.innerHTML = filters
+        .map((area) => {
+          const active = area === currentFoodAreaFilter;
+          const count = area === '全部區域' ? foodsData.length : foodsData.filter((f) => (f.area || '其他區域') === area).length;
+          return `
+            <button
+              type="button"
+              onclick="setFoodAreaFilter('${escapeHtml(area).replace(/'/g, "\\'")}')"
+              class="touch-target shrink-0 px-4 py-2 rounded-2xl text-sm font-semibold transition border flex items-center gap-1.5 ${
+                active
+                  ? 'bg-ocean text-white border-ocean shadow-sm'
+                  : 'bg-paper text-slate-600 border-amber-900/10 hover:border-ocean/40'
+              }"
+            >
+              <span>${escapeHtml(area)}</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${count}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const container = document.getElementById('food-list-container');
+      const areasToRender = currentFoodAreaFilter === '全部區域' ? allAreas : [currentFoodAreaFilter];
+
+      const sectionsHtml = areasToRender
+        .map((area) => {
+          const items = foodsData.filter((f) => (f.area || '其他區域') === area);
+          if (items.length === 0) return '';
+
+          const cardsHtml = items
+            .map((food) => {
+              const isVisited = !!food.visited;
+              const links = Array.isArray(food.links) ? food.links : [];
+              const linksHtml =
+                links.length > 0
+                  ? `
+                    <div class="flex flex-wrap gap-2 mt-3">
+                      ${links
+                        .map((lnk) => {
+                          const safeUrl = normalizeUrl(lnk.url);
+                          if (!safeUrl) return '';
+                          const label = lnk.title && lnk.title.trim() ? lnk.title.trim() : '查看攻略 / 地圖';
+                          return `
+                            <a
+                              href="${escapeHtml(safeUrl)}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-ice hover:bg-ocean text-ocean hover:text-white border border-ocean/25 text-xs sm:text-sm font-bold transition active:scale-95"
+                            >
+                              <span>🔗</span>
+                              <span class="max-w-[220px] truncate">${escapeHtml(label)}</span>
+                              <span class="text-[11px] opacity-75">↗</span>
+                            </a>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  `
+                  : '';
+
+              return `
+                <article class="bg-paper rounded-2xl p-4 shadow-sm border ${
+                  isVisited ? 'border-emerald-200 bg-emerald-50/30 opacity-80' : 'border-amber-900/10'
+                } transition">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-base sm:text-lg font-bold ${
+                        isVisited ? 'line-through text-slate-400' : 'text-slate-800'
+                      } break-words">
+                        ${escapeHtml(food.name)}
+                      </h4>
+                      <div class="mt-1.5">
+                        ${renderFoodNoteBadge(food.notes)}
+                      </div>
+                    </div>
+
+                    <!-- 低調「已踩點」圓形勾選鈕 -->
+                    <button
+                      type="button"
+                      onclick="toggleFoodVisited('${food.id}')"
+                      aria-label="${isVisited ? '取消已踩點標記' : '標記已踩點'}"
+                      title="${isVisited ? '已踩點（點擊取消）' : '輕點標記已踩點'}"
+                      class="w-11 h-11 -mt-1.5 -mr-1.5 flex items-center justify-center shrink-0 rounded-full group focus:outline-none"
+                    >
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition ${
+                        isVisited
+                          ? 'bg-emerald-100 text-emerald-600 border border-emerald-300'
+                          : 'bg-transparent text-transparent border border-dashed border-slate-300 group-hover:border-slate-400 group-hover:bg-slate-50'
+                      }">
+                        ✓
+                      </span>
+                    </button>
+                  </div>
+
+                  ${linksHtml}
+
+                  <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-amber-900/10">
+                    <button
+                      type="button"
+                      onclick="openFoodModal('${food.id}')"
+                      class="touch-target rounded-xl bg-ice/80 hover:bg-ocean/15 text-ocean font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>✏️</span>
+                      <span>編輯</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteFood('${food.id}')"
+                      class="touch-target rounded-xl bg-red-50/80 hover:bg-red-100 text-red-600 font-semibold text-sm flex items-center justify-center gap-1.5 transition"
+                    >
+                      <span>🗑️</span>
+                      <span>刪除</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-ocean flex items-center gap-1.5">
+                  <span>📍</span>
+                  <span>${escapeHtml(area)}</span>
+                </h3>
+                <span class="text-xs font-semibold text-slate-400">${items.length} 間</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .filter(Boolean)
+        .join('');
+
+      container.innerHTML =
+        sectionsHtml ||
+        `
+          <div class="bg-paper rounded-2xl p-8 text-center border border-dashed border-amber-900/20">
+            <div class="text-3xl mb-2">🍜</div>
+            <p class="text-slate-600 font-medium">此區域目前沒有美食清單</p>
+            <p class="text-xs text-slate-400 mt-1">點擊右上方「＋ 新增美食」開始收藏口袋名單</p>
+          </div>
+        `;
+    }
+
+    function toggleFoodVisited(id) {
+      const item = foodsData.find((f) => f.id === id);
+      if (item) {
+        item.visited = !item.visited;
+        saveFoods();
+        renderFoodsPage();
+      }
+    }
+
+    function populateFoodAreaSelect(selectedArea = '') {
+      const sel = document.getElementById('fd-area-select');
+      const customInput = document.getElementById('fd-area-custom');
+      const areas = getUniqueFoodAreas();
+
+      sel.innerHTML =
+        areas.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('') +
+        `<option value="__custom__">✏️ 自訂新區域...</option>`;
+
+      if (selectedArea && areas.includes(selectedArea)) {
+        sel.value = selectedArea;
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      } else if (selectedArea) {
+        sel.value = '__custom__';
+        customInput.classList.remove('hidden');
+        customInput.value = selectedArea;
+      } else {
+        sel.value = areas[0];
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      }
+    }
+
+    function handleFoodAreaSelectChange() {
+      const sel = document.getElementById('fd-area-select');
+      const customInput = document.getElementById('fd-area-custom');
+      if (sel.value === '__custom__') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+        customInput.value = '';
+      }
+    }
+
+    function addFoodLinkRow(title = '', url = '') {
+      const container = document.getElementById('fd-links-container');
+      const row = document.createElement('div');
+      row.className = 'food-link-row bg-white p-2.5 rounded-xl border border-slate-200 space-y-2';
+      row.innerHTML = `
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            class="food-link-title-input flex-1 px-3 py-2 rounded-lg border border-slate-300 focus:border-ocean outline-none"
+            placeholder="按鈕名稱（例如：Google 地圖、食記攻略）"
+            value="${escapeHtml(title)}"
+          />
+          <button
+            type="button"
+            onclick="this.closest('.food-link-row').remove()"
+            aria-label="刪除此連結"
+            class="w-12 h-12 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold flex items-center justify-center shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+        <input
+          type="url"
+          class="food-link-url-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-ocean outline-none"
+          placeholder="貼上網址 https://..."
+          value="${escapeHtml(url)}"
+        />
+      `;
+      container.appendChild(row);
+    }
+
+    function openFoodModal(editId = null) {
+      const modal = document.getElementById('food-modal');
+      const titleEl = document.getElementById('food-modal-title');
+      document.getElementById('food-form').reset();
+      document.getElementById('fd-links-container').innerHTML = '';
+
+      if (editId) {
+        const food = foodsData.find((f) => f.id === editId);
+        if (!food) return;
+        titleEl.textContent = '✏️ 編輯美食';
+        document.getElementById('fd-id').value = food.id;
+        document.getElementById('fd-name').value = food.name || '';
+        document.getElementById('fd-notes').value = food.notes || '';
+        populateFoodAreaSelect(food.area || '海雲台站 / 傳統市場方向');
+        (food.links || []).forEach((lnk) => addFoodLinkRow(lnk.title || '', lnk.url || ''));
+      } else {
+        titleEl.textContent = '🍜 新增美食';
+        document.getElementById('fd-id').value = '';
+        const defaultArea = currentFoodAreaFilter !== '全部區域' ? currentFoodAreaFilter : '海雲台站 / 傳統市場方向';
+        populateFoodAreaSelect(defaultArea);
+        addFoodLinkRow('', '');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeFoodModal() {
+      document.getElementById('food-modal').classList.add('hidden');
+    }
+
+    function saveFoodItem(event) {
+      event.preventDefault();
+      const id = document.getElementById('fd-id').value;
+      const sel = document.getElementById('fd-area-select').value;
+      const customArea = document.getElementById('fd-area-custom').value.trim();
+      const area = sel === '__custom__' ? (customArea || '其他區域') : sel;
+      const name = document.getElementById('fd-name').value.trim();
+      const notes = document.getElementById('fd-notes').value.trim();
+
+      if (!name) return;
+
+      const links = [];
+      document.querySelectorAll('#fd-links-container .food-link-row').forEach((row) => {
+        const rawUrl = row.querySelector('.food-link-url-input').value.trim();
+        if (!rawUrl) return;
+        const url = normalizeUrl(rawUrl);
+        const rawTitle = row.querySelector('.food-link-title-input').value.trim();
+        links.push({
+          title: rawTitle || getFallbackLinkTitle(url),
+          url,
+        });
+      });
+
+      if (id) {
+        const idx = foodsData.findIndex((f) => f.id === id);
+        if (idx !== -1) {
+          foodsData[idx] = { ...foodsData[idx], area, name, notes, links };
+        }
+        showToast('✅ 已更新美食資訊');
+      } else {
+        foodsData.push({
+          id: 'fd-' + Date.now(),
+          area,
+          name,
+          notes,
+          links,
+          visited: false,
+        });
+        showToast('✅ 已新增至美食清單');
+      }
+
+      saveFoods();
+      closeFoodModal();
+      renderFoodsPage();
+      updateDashboardStats();
+    }
+
+    function confirmDeleteFood(id) {
+      const food = foodsData.find((f) => f.id === id);
+      if (!food) return;
+      openConfirmModal({
+        title: '確認刪除美食',
+        desc: `確定要從美食清單中刪除「${food.name}」嗎？`,
+        okText: '確認刪除',
+        onConfirm: () => {
+          foodsData = foodsData.filter((f) => f.id !== id);
+          saveFoods();
+          renderFoodsPage();
+          updateDashboardStats();
+          showToast('🗑️ 已刪除該筆美食');
+        },
+      });
+    }
+
+    function openResetFoodsConfirmModal() {
+      openConfirmModal({
+        title: '還原預設美食清單',
+        desc: '確定要將美食清單還原為預設的 11 間店家嗎？行程、航班與待辦事項不會受到影響。',
+        okText: '確認還原',
+        onConfirm: () => {
+          localStorage.removeItem(STORAGE_KEY_FOODS);
+          foodsData = deepClone(DEFAULT_FOODS);
+          currentFoodAreaFilter = '全部區域';
+          renderFoodsPage();
+          updateDashboardStats();
+          showToast('↺ 已還原預設美食清單');
+        },
+      });
+    }
+
+    /*************************************************************************
+     * 12. 還原預設行程（僅重置 busan_winter_2026_itinerary_v1）
+     *************************************************************************/
+    function openResetConfirmModal() {
+      openConfirmModal({
+        title: '還原預設行程',
+        desc: '確定要將 6 天行程與手繪地圖站點還原為預設值嗎？您的「航班資訊」、「美食清單」、「待辦事項」與其他瀏覽器資料都會完整保留。',
+        okText: '確認還原',
+        onConfirm: () => {
+          localStorage.removeItem(STORAGE_KEY_ITINERARY);
+          tripData = deepClone(DEFAULT_TRIP_DATA);
+          selectedStopId = null;
+          renderAllItinerary();
+          showToast('↺ 已還原預設行程（航班、美食與待辦已保留）');
+        },
+      });
+    }
+
+    /*************************************************************************
+     * 13. 通用二次確認彈窗
+     *************************************************************************/
+    function openConfirmModal({ title, desc, okText = '確定', onConfirm }) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      document.getElementById('confirm-ok-btn').textContent = okText;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    /*************************************************************************
+     * 14. 初始化啟動
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAllData();
+      renderAllItinerary();
+      renderFoodsPage();
+      renderTodosPage();
+      setInterval(updateCountdownAndKSTClock, 1000);
+    });
+  </script>
+</body>
+</html>
